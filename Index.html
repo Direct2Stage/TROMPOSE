@@ -3,438 +3,984 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piano & Bes-Trompet Transpositie & Partituur Studio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Piano & Bes-Trompet Studio</title>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            user-select: none;
-            -webkit-user-select: none;
+        :root {
+            --bg-app: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-alt: #0b1120;
+            --border-subtle: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-amber: #f59e0b;
+            --accent-amber-dark: #d97706;
+            --accent-indigo: #6366f1;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --paper-bg: #fffdf9;
+            --paper-border: #cbd5e1;
         }
 
-        /* Piano Toetsen Styling & 3D Diepte */
-        .piano-container {
-            position: relative;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.45;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
             display: flex;
-            background: #0f172a;
-            padding: 16px 12px 12px 12px;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Header & Top Controls */
+        .header-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), inset 0 2px 4px rgba(255,255,255,0.08);
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f59e0b, #b45309);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .brand h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .brand p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .control-groups {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .segmented-control {
+            display: inline-flex;
+            background: var(--bg-card-alt);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .seg-btn.active {
+            background: var(--accent-amber);
+            color: #0f172a;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+        }
+
+        .seg-btn.active-indigo {
+            background: var(--accent-indigo);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+        }
+
+        /* Live Monitor Grid */
+        .monitor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 860px) {
+            .monitor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .monitor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .badge-indigo {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+        }
+
+        .badge-amber {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .note-readout {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .note-big {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+        }
+
+        .note-sub {
+            font-size: 0.85rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: var(--text-muted);
+        }
+
+        .mini-staff-box {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 4px;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 108px;
+        }
+
+        /* Trompet Ventielen Display */
+        .valves-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .valves-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .valve-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .valve-cap {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #475569, #1e293b);
+            border: 3px solid #64748b;
+            color: #f8fafc;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.12s ease;
+            box-shadow: 0 5px 0 #0f172a;
+        }
+
+        .valve-cap.pressed {
+            background: radial-gradient(circle at 35% 35%, #fbbf24, #d97706);
+            border-color: #fef3c7;
+            color: #0f172a;
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #78350f, 0 0 16px rgba(245, 158, 11, 0.65);
+        }
+
+        .valve-sub {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .fingering-pill {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fcd34d;
+        }
+
+        /* Piano Klavier */
+        .piano-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+        }
+
+        .piano-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .piano-header h2 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .kbd-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .keyboard-scroll {
+            width: 100%;
             overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .piano-keyboard {
+            position: relative;
+            width: 100%;
+            min-width: 680px;
+            height: 175px;
+            background: #090d16;
+            padding: 8px 8px 10px 8px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .white-keys-layer {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            gap: 3px;
         }
 
         .white-key {
-            position: relative;
             flex: 1;
-            min-width: 44px;
-            height: 195px;
-            background: linear-gradient(to bottom, #ffffff 0%, #f8fafc 85%, #e2e8f0 100%);
-            border: 1px solid #cbd5e1;
-            border-bottom: 5px solid #94a3b8;
+            height: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 88%, #cbd5e1 100%);
+            border: 1px solid #94a3b8;
             border-radius: 0 0 8px 8px;
-            margin: 0 1.5px;
             cursor: pointer;
-            transition: transform 0.05s ease, background 0.05s ease, border-bottom-width 0.05s ease;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
             padding-bottom: 10px;
-            z-index: 1;
+            position: relative;
+            transition: transform 0.05s ease, background 0.08s ease;
+            box-shadow: 0 4px 0 #64748b;
         }
 
         .white-key:hover {
-            background: linear-gradient(to bottom, #ffffff 0%, #f1f5f9 90%, #cbd5e1 100%);
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
         }
 
         .white-key.active {
+            background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
             transform: translateY(3px);
-            border-bottom-width: 2px;
-            background: linear-gradient(to bottom, #fef3c7 0%, #fde68a 100%);
-            border-color: #f59e0b;
+            box-shadow: 0 1px 0 #b45309;
+        }
+
+        .key-note-label {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #1e293b;
+            pointer-events: none;
+        }
+
+        .key-shortcut-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(15, 23, 42, 0.07);
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-top: 3px;
+            pointer-events: none;
+        }
+
+        .black-keys-layer {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            height: 60%;
+            pointer-events: none;
         }
 
         .black-key {
             position: absolute;
-            top: 16px;
-            width: 30px;
-            height: 122px;
-            background: linear-gradient(145deg, #334155 0%, #0f172a 80%, #020617 100%);
+            top: 0;
+            height: 100%;
+            background: linear-gradient(180deg, #334155 0%, #0f172a 85%, #020617 100%);
             border: 1px solid #020617;
-            border-bottom: 6px solid #000000;
             border-radius: 0 0 6px 6px;
             cursor: pointer;
-            z-index: 2;
-            transition: transform 0.05s ease, background 0.05s ease, border-bottom-width 0.05s ease;
+            pointer-events: auto;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             align-items: center;
             padding-bottom: 8px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            transition: transform 0.05s ease, background 0.08s ease;
+            z-index: 5;
         }
 
         .black-key:hover {
-            background: linear-gradient(145deg, #475569 0%, #1e293b 80%, #0f172a 100%);
+            background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
         }
 
         .black-key.active {
+            background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
             transform: translateY(3px);
-            border-bottom-width: 2px;
-            background: linear-gradient(145deg, #d97706 0%, #b45309 100%);
-            border-color: #92400e;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
         }
 
-        /* Trompet Ventiel Animatie */
-        .valve-circle {
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .valve-pressed {
-            background-color: #f59e0b !important;
-            color: #0f172a !important;
-            border-color: #fbbf24 !important;
-            transform: translateY(2px) scale(0.95);
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+        .black-key .key-note-label {
+            font-size: 0.66rem;
+            color: #f8fafc;
         }
 
-        /* Metronoom Tel-lampjes */
-        .beat-dot {
-            transition: all 0.08s ease-out;
-        }
-        .beat-dot.active-accent {
-            background-color: #f59e0b;
-            border-color: #fde68a;
-            transform: scale(1.25);
-            box-shadow: 0 0 14px rgba(245, 158, 11, 0.85);
-        }
-        .beat-dot.active-normal {
-            background-color: #38bdf8;
-            border-color: #bae6fd;
-            transform: scale(1.18);
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+        .black-key .key-shortcut-label {
+            font-size: 0.6rem;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.12);
         }
 
-        /* Custom Scrollbar voor Partituur */
-        .score-scroll::-webkit-scrollbar {
-            height: 8px;
+        /* Metronoom & Transport Balk */
+        .transport-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
         }
-        .score-scroll::-webkit-scrollbar-track {
-            background: #e2e8f0;
-            border-radius: 9999px;
+
+        .transport-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
         }
-        .score-scroll::-webkit-scrollbar-thumb {
-            background: #94a3b8;
-            border-radius: 9999px;
+
+        .tempo-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
         }
-        .score-scroll::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
+
+        .tempo-slider {
+            width: 135px;
+            accent-color: var(--accent-amber);
+            cursor: pointer;
+        }
+
+        .bpm-badge {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #fcd34d;
+            min-width: 82px;
+            text-align: center;
+        }
+
+        .beat-lamps {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card-alt);
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .beat-lamp {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1e293b;
+            border: 2px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #64748b;
+            transition: all 0.08s ease;
+        }
+
+        .beat-lamp.lit-accent {
+            background: #ef4444;
+            border-color: #fecaca;
+            color: #ffffff;
+            transform: scale(1.12);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.8);
+        }
+
+        .beat-lamp.lit-normal {
+            background: #f59e0b;
+            border-color: #fef3c7;
+            color: #0f172a;
+            transform: scale(1.08);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 9px 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.15s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-record {
+            background: #dc2626;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-record:hover:not(:disabled) {
+            background: #ef4444;
+        }
+
+        .btn-record.recording {
+            animation: pulseRec 1s infinite;
+        }
+
+        @keyframes pulseRec {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+
+        .btn-stop {
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        .btn-stop:hover:not(:disabled) {
+            background: #475569;
+        }
+
+        .btn-play {
+            background: #059669;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-play:hover:not(:disabled) {
+            background: #10b981;
+        }
+
+        .btn-demo {
+            background: #4f46e5;
+            color: #ffffff;
+        }
+
+        .btn-demo:hover:not(:disabled) {
+            background: #6366f1;
+        }
+
+        .btn-clear {
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid #475569;
+        }
+
+        .btn-clear:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .status-banner {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Partituur Sectie */
+        .score-section {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 16px;
+            border: 1px solid var(--paper-border);
+            overflow: hidden;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .score-toolbar {
+            background: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .title-editor {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .score-tag {
+            background: #0f172a;
+            color: #fbbf24;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 7px;
+            letter-spacing: 0.04em;
+        }
+
+        .title-input {
+            flex: 1;
+            max-width: 420px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 11px;
+            outline: none;
+        }
+
+        .title-input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .score-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: #d97706;
+            cursor: pointer;
+        }
+
+        .stats-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .btn-pdf {
+            background: #0f172a;
+            color: #fbbf24;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+            transition: transform 0.1s ease, background 0.15s ease;
+        }
+
+        .btn-pdf:hover {
+            background: #1e293b;
+        }
+
+        .btn-pdf:active {
+            transform: scale(0.98);
+        }
+
+        .score-paper {
+            background: var(--paper-bg);
+            padding: 16px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #sheet-music-svg {
+            width: 100%;
+            max-width: 1040px;
+            height: auto;
+            display: block;
+            user-select: none;
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
-
-    <!-- Header & Studio Instellingen -->
-    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 18V5l12-2v13"></path>
-                        <circle cx="6" cy="18" r="3"></circle>
-                        <circle cx="18" cy="16" r="3"></circle>
-                    </svg>
-                </div>
+<body>
+    <div class="container">
+        <!-- 1. HEADER & KLANK/TOONSOORT CONTROLS -->
+        <header class="header-bar">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">🎺</div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">Piano & Bes-Trompet Partituur Studio</h1>
-                    <p class="text-xs text-slate-400">Speel in met de metronoom en bekijk direct de uitgeschreven bladmuziek</p>
+                    <h1>Piano &amp; Bes-Trompet Studio</h1>
+                    <p>Speel, neem op met metronoom &amp; exporteer direct naar A4-bladmuziek</p>
                 </div>
             </div>
 
-            <!-- Instrument, Voortekens & Toetslabels -->
-            <div class="flex flex-wrap items-center justify-center gap-2.5">
-                <!-- Klankkeuze -->
-                <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700" role="group" aria-label="Kies instrumentklank">
-                    <button id="btn-sound-piano" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm transition-all flex items-center gap-1.5">
-                        <span>🎹</span> Piano
-                    </button>
-                    <button id="btn-sound-trumpet" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
-                        <span>🎺</span> Trompet
-                    </button>
+            <div class="control-groups">
+                <div class="segmented-control" role="group" aria-label="Klankkeuze">
+                    <button type="button" id="btn-sound-piano" class="seg-btn active">🎹 Pianoklank</button>
+                    <button type="button" id="btn-sound-trumpet" class="seg-btn">🎺 Trompetklank</button>
                 </div>
 
-                <!-- Kruisen of Mollen -->
-                <div class="bg-slate-800 p-1 rounded-xl flex items-center border border-slate-700" role="group" aria-label="Kies voortekens">
-                    <button id="btn-acc-sharp" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-700 text-amber-400 shadow-sm transition-all">
-                        Kruisen (♯)
-                    </button>
-                    <button id="btn-acc-flat" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all">
-                        Mollen (♭)
-                    </button>
+                <div class="segmented-control" role="group" aria-label="Voortekens">
+                    <button type="button" id="btn-acc-sharp" class="seg-btn active-indigo">Kruisen (♯)</button>
+                    <button type="button" id="btn-acc-flat" class="seg-btn">Mollen (♭)</button>
                 </div>
-
-                <!-- Toetsenbord hints toggle -->
-                <button id="btn-toggle-hints" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all" title="Toon of verberg computertoetsen">
-                    ⌨️ Toetsen: AAN
-                </button>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- Hoofdinhoud -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
-
-        <!-- Bovenste Balk: Metronoom & Opname Studio + Live Toonhoogte & Ventielen -->
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-
-            <!-- Metronoom & Opname Bedieningspaneel (7 kolommen) -->
-            <section class="xl:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-4">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                        <h2 class="text-sm sm:text-base font-bold text-white uppercase tracking-wider">Metronoom & Inspelen</h2>
+        <!-- 2. LIVE TOONHOOGTE-MONITOR -->
+        <section class="monitor-grid" aria-label="Live Toonhoogte en Ventielen">
+            <!-- Piano Live Card -->
+            <div class="monitor-card">
+                <div>
+                    <div class="card-label">
+                        <span>Piano (Concerttoonhoogte)</span>
+                        <span class="badge badge-indigo">In C</span>
                     </div>
+                    <div class="note-readout">
+                        <span id="live-piano-note" class="note-big">—</span>
+                        <span id="live-piano-freq" class="note-sub">Klaar om te spelen</span>
+                    </div>
+                </div>
+                <div class="mini-staff-box">
+                    <svg id="mini-staff-piano" width="240" height="98" viewBox="0 0 240 98"></svg>
+                </div>
+            </div>
 
-                    <!-- Visuele Tel-lampjes -->
-                    <div class="flex items-center gap-3 bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800">
-                        <span id="status-badge" class="text-xs font-semibold text-slate-400 mr-1">Klaar</span>
-                        <div id="beat-indicators" class="flex items-center gap-2">
-                            <span data-beat="0" class="beat-dot w-3.5 h-3.5 rounded-full bg-slate-800 border border-slate-600"></span>
-                            <span data-beat="1" class="beat-dot w-3.5 h-3.5 rounded-full bg-slate-800 border border-slate-600"></span>
-                            <span data-beat="2" class="beat-dot w-3.5 h-3.5 rounded-full bg-slate-800 border border-slate-600"></span>
-                            <span data-beat="3" class="beat-dot w-3.5 h-3.5 rounded-full bg-slate-800 border border-slate-600"></span>
+            <!-- Bes-Trompet Live Card -->
+            <div class="monitor-card">
+                <div>
+                    <div class="card-label">
+                        <span>Bes-Trompet (+2 halve tonen)</span>
+                        <span class="badge badge-amber">In B♭</span>
+                    </div>
+                    <div class="note-readout">
+                        <span id="live-trumpet-note" class="note-big" style="color: #fcd34d;">—</span>
+                        <span id="live-trumpet-info" class="note-sub">Klinkt 1 toon lager</span>
+                    </div>
+                </div>
+                <div class="mini-staff-box">
+                    <svg id="mini-staff-trumpet" width="240" height="98" viewBox="0 0 240 98"></svg>
+                </div>
+            </div>
+
+            <!-- Ventielschema Card -->
+            <div class="monitor-card">
+                <div class="card-label">
+                    <span>Trompet Ventielgreep</span>
+                    <span class="badge badge-amber">Ventielen 1-2-3</span>
+                </div>
+                <div class="valves-wrapper">
+                    <div class="valves-row">
+                        <div class="valve-unit">
+                            <div id="valve-1" class="valve-cap">1</div>
+                            <span class="valve-sub">Wijsvinger</span>
+                        </div>
+                        <div class="valve-unit">
+                            <div id="valve-2" class="valve-cap">2</div>
+                            <span class="valve-sub">Middelvinger</span>
+                        </div>
+                        <div class="valve-unit">
+                            <div id="valve-3" class="valve-cap">3</div>
+                            <span class="valve-sub">Ringvinger</span>
                         </div>
                     </div>
+                    <div id="fingering-text" class="fingering-pill">Greep: —</div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Tempo (BPM), Maatsoort & Aftellen -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                    <!-- BPM Regelaar -->
-                    <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80 flex flex-col gap-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-400">Tempo</span>
-                            <span class="text-sm font-extrabold text-amber-400"><span id="bpm-value">96</span> BPM</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button id="btn-bpm-down" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center border border-slate-700">-</button>
-                            <input id="bpm-slider" type="range" min="60" max="160" value="96" class="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg">
-                            <button id="btn-bpm-up" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center border border-slate-700">+</button>
-                        </div>
+        <!-- 3. SPEELBAAR KLAVIER (C4 t/m B5) -->
+        <section class="piano-section" aria-label="Interactief Klavier">
+            <div class="piano-header">
+                <h2>🎹 Klavier (C4 – B5)</h2>
+                <span class="kbd-hint">Toetsenbord: <strong>A W S E D F T G Y H U J</strong> (octaaf 4) • <strong>K O L P ;</strong> (octaaf 5)</span>
+            </div>
+            <div class="keyboard-scroll">
+                <div id="piano-keyboard" class="piano-keyboard"></div>
+            </div>
+        </section>
+
+        <!-- 4. METRONOOM & OPNAME CONTROLS -->
+        <section class="transport-card" aria-label="Metronoom en Opname">
+            <div class="transport-top">
+                <div class="tempo-box">
+                    <label for="tempo-slider" style="font-size: 0.85rem; font-weight: 700; color: #cbd5e1;">Tempo:</label>
+                    <input id="tempo-slider" class="tempo-slider" type="range" min="60" max="160" value="100">
+                    <span id="bpm-display" class="bpm-badge">100 BPM</span>
+
+                    <div class="segmented-control" role="group" aria-label="Maatsoort">
+                        <button type="button" id="btn-meter-4" class="seg-btn active">4/4</button>
+                        <button type="button" id="btn-meter-3" class="seg-btn">3/4</button>
                     </div>
 
-                    <!-- Maatsoort & Aftel-optie -->
-                    <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800/80 flex flex-col justify-between gap-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-medium text-slate-400">Maatsoort</span>
-                            <div class="flex gap-1">
-                                <button id="btn-meter-4" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950">4/4</button>
-                                <button id="btn-meter-3" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">3/4</button>
-                            </div>
-                        </div>
-                        <label class="flex items-center justify-between cursor-pointer pt-0.5">
-                            <span class="text-xs text-slate-300">1 maat aftellen</span>
-                            <input id="chk-count-in" type="checkbox" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
-                        </label>
-                    </div>
-
-                    <!-- Metronoom Aan/Uit Knop -->
-                    <button id="btn-metronome-toggle" class="h-full min-h-[68px] rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 hover:border-amber-500/50 transition-all flex flex-col items-center justify-center gap-1 p-2">
-                        <span class="text-lg">⏱️</span>
-                        <span id="metronome-btn-label" class="text-xs font-bold text-slate-200">Metronoom: UIT</span>
-                    </button>
-                </div>
-
-                <!-- Transportknoppen: Opnemen, Stop, Afspelen, Wissen, Demo -->
-                <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button id="btn-record" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-rose-950/50 transition-all flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
-                        <span>Opnemen / Inspelen</span>
-                    </button>
-
-                    <button id="btn-stop" disabled class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-500 border border-slate-700 font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
-                        <span>⏹</span>
-                        <span>Stop</span>
-                    </button>
-
-                    <button id="btn-play" disabled class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-950/50 transition-all flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
-                        <span>▶</span>
-                        <span>Afspelen</span>
-                    </button>
-
-                    <button id="btn-undo" disabled class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed" title="Verwijder laatst ingespeelde noot of rust">
-                        ↩ Laatste wissen
-                    </button>
-
-                    <button id="btn-clear" disabled class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700 font-semibold text-xs transition-all disabled:opacity-40 disabled:cursor-not-allowed">
-                        🗑 Alles wissen
-                    </button>
-
-                    <button id="btn-demo" class="ml-auto px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold text-xs transition-all flex items-center gap-1.5">
-                        <span>✨</span>
-                        <span>Laat voorbeeld horen</span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- Live Toonhoogte & Bes-Trompet Ventielschema (5 kolommen) -->
-            <section class="xl:col-span-5 bg-slate-900 rounded-2xl border border-slate-800 p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <h2 class="text-sm sm:text-base font-bold text-white uppercase tracking-wider">Live Toonhoogte & Grepen</h2>
-                    <span id="live-freq-display" class="text-xs font-mono text-amber-400 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">0.00 Hz</span>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <!-- Concerttoonhoogte (Piano) -->
-                    <div class="bg-slate-950/80 rounded-xl p-3.5 border border-slate-800 flex flex-col justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-400">Piano (Concert C)</span>
-                        <div class="my-1.5 flex items-baseline gap-2">
-                            <span id="live-concert-note" class="text-3xl sm:text-4xl font-extrabold text-white">--</span>
-                            <span id="live-concert-solfege" class="text-xs font-medium text-slate-400"></span>
-                        </div>
-                        <span class="text-[11px] text-slate-500">Klinkende toonhoogte</span>
-                    </div>
-
-                    <!-- Bes-Trompet Transpositie -->
-                    <div class="bg-slate-950/80 rounded-xl p-3.5 border border-amber-500/25 flex flex-col justify-between">
-                        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Trompet (in B♭)</span>
-                        <div class="my-1.5 flex items-baseline gap-2">
-                            <span id="live-trumpet-note" class="text-3xl sm:text-4xl font-extrabold text-amber-400">--</span>
-                            <span class="text-xs font-medium text-amber-200/70">+1 secunde</span>
-                        </div>
-                        <span class="text-[11px] text-slate-400">Geschreven noot</span>
+                    <div id="beat-lamps" class="beat-lamps" aria-label="Metronoom tellen">
+                        <div class="beat-lamp" data-beat="1">1</div>
+                        <div class="beat-lamp" data-beat="2">2</div>
+                        <div class="beat-lamp" data-beat="3">3</div>
+                        <div class="beat-lamp" data-beat="4">4</div>
                     </div>
                 </div>
 
-                <!-- Trompet Ventielcombinatie -->
-                <div class="bg-slate-950/80 rounded-xl px-4 py-3 border border-slate-800 flex items-center justify-between">
-                    <div>
-                        <div class="text-xs text-slate-400">Trompet ventielgreep</div>
-                        <div id="live-fingering-text" class="text-sm font-bold text-amber-400 mt-0.5">Speel een noot...</div>
-                    </div>
-                    <div class="flex items-center gap-2.5" aria-label="Visuele ventielweergave">
-                        <div id="valve-1" class="valve-circle w-9 h-9 rounded-full border-2 border-slate-600 bg-slate-800 flex items-center justify-center text-sm font-extrabold text-slate-300">1</div>
-                        <div id="valve-2" class="valve-circle w-9 h-9 rounded-full border-2 border-slate-600 bg-slate-800 flex items-center justify-center text-sm font-extrabold text-slate-300">2</div>
-                        <div id="valve-3" class="valve-circle w-9 h-9 rounded-full border-2 border-slate-600 bg-slate-800 flex items-center justify-center text-sm font-extrabold text-slate-300">3</div>
-                    </div>
+                <div class="action-buttons">
+                    <button type="button" id="btn-record" class="btn btn-record">● Opnemen (1 maat aftellen)</button>
+                    <button type="button" id="btn-stop" class="btn btn-stop" disabled>■ Stop</button>
+                    <button type="button" id="btn-play" class="btn btn-play">▶ Afspelen</button>
+                    <button type="button" id="btn-demo" class="btn btn-demo">🎵 Voorbeeldliedje</button>
+                    <button type="button" id="btn-clear" class="btn btn-clear">🗑 Wissen</button>
                 </div>
-            </section>
-        </div>
+            </div>
 
-        <!-- Uitgeschreven Dubbele Partituur (Bladmuziek op helder wit papier-contrast) -->
-        <section class="bg-white text-slate-900 rounded-2xl border border-slate-300 shadow-2xl overflow-hidden flex flex-col">
-            <div class="bg-slate-100 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-bold tracking-wide">PARTITUUR</span>
-                    <div>
-                        <h2 class="text-sm sm:text-base font-bold text-slate-900">Uitgeschreven Bladmuziek: Piano (C) & Bes-Trompet (B♭)</h2>
-                        <p class="text-xs text-slate-500">Automatisch gekwantiseerd in hele, halve, kwart- en achtste noten inclusief rusten en maatstrepen</p>
-                    </div>
+            <div class="status-banner">
+                <span id="status-text">💡 Tip: Klik op <strong>Voorbeeldliedje</strong> om direct bladmuziek te testen, of klik op <strong>Opnemen</strong> om zelf in te spelen.</span>
+                <span id="pdf-feedback" style="font-weight: 700; color: #34d399;"></span>
+            </div>
+        </section>
+
+        <!-- 5. OVERZICHTELIJKE MEERREGELIGE PARTITUUR & PDF EXPORT -->
+        <section class="score-section" aria-label="Uitgeschreven Partituur">
+            <div class="score-toolbar">
+                <div class="title-editor">
+                    <span class="score-tag">PARTITUUR</span>
+                    <input id="score-title-input" class="title-input" type="text" value="Mijn Melodie" aria-label="Titel van muziekstuk" placeholder="Titel van het stuk...">
                 </div>
 
-                <div class="flex items-center gap-4">
-                    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                        <input id="chk-show-valves" type="checkbox" checked class="w-4 h-4 accent-amber-600 rounded cursor-pointer">
-                        <span>Toon ventielgrepen onder trompet</span>
+                <div class="score-actions">
+                    <label class="checkbox-label">
+                        <input id="chk-show-valves" type="checkbox" checked>
+                        <span>Ventielgrepen tonen</span>
                     </label>
-                    <span id="score-stats" class="text-xs font-mono font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-md border border-slate-200">
-                        0 maten • 0 noten
-                    </span>
+                    <span id="score-stats" class="stats-pill">0 maten • 0 noten</span>
+                    <button type="button" id="btn-export-pdf" class="btn-pdf">⬇ Exporteer als PDF</button>
                 </div>
             </div>
 
-            <!-- Scrollbare SVG Partituur Container -->
-            <div id="score-scroll-container" class="score-scroll w-full overflow-x-auto bg-[#fffdf9] p-3 sm:p-5 relative">
-                <svg id="sheet-music-svg" height="310" width="900" class="block select-none"></svg>
+            <div class="score-paper">
+                <svg id="sheet-music-svg" width="980" height="310" viewBox="0 0 980 310"></svg>
             </div>
         </section>
-
-        <!-- Interactief Klavier Sectie -->
-        <section class="bg-slate-900 rounded-2xl border border-slate-800 p-4 sm:p-5 shadow-xl">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div>
-                    <h3 class="text-sm sm:text-base font-bold text-white">Interactief Klavier (2 Octaven: C4 – B5)</h3>
-                    <p class="text-xs text-slate-400">Klik, tik of gebruik je computertoetsenbord om live te spelen of in te spreken op de maat.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                    <span>Octaaf 4: <strong class="text-amber-400 font-mono">A S D F G H J</strong> (wit) / <strong class="text-slate-200 font-mono">W E T Y U</strong> (zwart)</span>
-                    <span class="hidden md:inline text-slate-600">|</span>
-                    <span>Octaaf 5: <strong class="text-amber-400 font-mono">K L ; ' Z X C</strong> (wit) / <strong class="text-slate-200 font-mono">O P ] 1 2</strong> (zwart)</span>
-                </div>
-            </div>
-
-            <div class="w-full overflow-x-auto pb-1">
-                <div id="piano-keyboard" class="piano-container min-w-[700px] w-full mx-auto">
-                    <!-- Toetsen worden via JavaScript opgebouwd -->
-                </div>
-            </div>
-        </section>
-
-    </main>
+    </div>
 
     <script>
         /**
          * ============================================================================
-         * 1. MUZIEKTHEORIE, CONSTANTEN & TOETSENBORD MAPPING
+         * 1. MUZIEKTHEORIE, TRANSPOSITIE & TROMPET VENTIELGREPEN
          * ============================================================================
          */
-        const START_MIDI = 60; // C4 (Centrale C)
-        const END_MIDI = 83;   // B5
-
         const SHARP_NAMES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
         const FLAT_NAMES  = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
 
-        const SOLFEGE_SHARP = ['Do', 'Do♯', 'Re', 'Re♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
-        const SOLFEGE_FLAT  = ['Do', 'Re♭', 'Re', 'Mi♭', 'Mi', 'Fa', 'Sol♭', 'Sol', 'La♭', 'La', 'Si♭', 'Si'];
+        // Diatonische stap t.o.v. C (0=C, 1=D, 2=E, 3=F, 4=G, 5=A, 6=B)
+        const SHARP_DIATONIC = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
+        const FLAT_DIATONIC  = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+        const SHARP_ACC      = ['', '♯', '', '♯', '', '', '♯', '', '♯', '', '♯', ''];
+        const FLAT_ACC       = ['', '♭', '', '♭', '', '', '♭', '', '♭', '', '♭', ''];
 
-        // Diatonische stap (0=C, 1=D, 2=E, 3=F, 4=G, 5=A, 6=B) voor verticale positie op de G-sleutel balk
-        const SHARP_STEP_INDEX = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
-        const SHARP_ACCIDENTAL = ['', '♯', '', '♯', '', '', '♯', '', '♯', '', '♯', ''];
-
-        const FLAT_STEP_INDEX  = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
-        const FLAT_ACCIDENTAL  = ['', '♭', '', '♭', '', '', '♭', '', '♭', '', '♭', ''];
-
-        // Ventielcombinaties voor Bes-trompet (geschreven MIDI-noot)
+        // Standaard Bes-trompet ventielgrepen per geschreven MIDI-noot (F#3 = 54 t/m C6 = 84)
         const TRUMPET_FINGERINGS = {
-            54: { label: '1-2-3', valves: [1, 2, 3] },
-            55: { label: '1-3',   valves: [1, 3] },
-            56: { label: '2-3',   valves: [2, 3] },
-            57: { label: '1-2',   valves: [1, 2] },
-            58: { label: '1',     valves: [1] },
-            59: { label: '2',     valves: [2] },
-            60: { label: '0',     valves: [] },      // C4
-            61: { label: '1-2-3', valves: [1, 2, 3] },
-            62: { label: '1-3',   valves: [1, 3] },  // D4
-            63: { label: '2-3',   valves: [2, 3] },
-            64: { label: '1-2',   valves: [1, 2] },  // E4
-            65: { label: '1',     valves: [1] },     // F4
-            66: { label: '2',     valves: [2] },
-            67: { label: '0',     valves: [] },      // G4
-            68: { label: '2-3',   valves: [2, 3] },
-            69: { label: '1-2',   valves: [1, 2] },  // A4
-            70: { label: '1',     valves: [1] },     // Bb4
-            71: { label: '2',     valves: [2] },     // B4
-            72: { label: '0',     valves: [] },      // C5
-            73: { label: '1-2',   valves: [1, 2] },
-            74: { label: '1',     valves: [1] },     // D5
-            75: { label: '2',     valves: [2] },
-            76: { label: '0',     valves: [] },      // E5
-            77: { label: '1',     valves: [1] },     // F5
-            78: { label: '2',     valves: [2] },
-            79: { label: '0',     valves: [] },      // G5
-            80: { label: '2-3',   valves: [2, 3] },
-            81: { label: '1-2',   valves: [1, 2] },  // A5
-            82: { label: '1',     valves: [1] },
-            83: { label: '2',     valves: [2] },     // B5
-            84: { label: '0',     valves: [] },      // C6
-            85: { label: '1-2',   valves: [1, 2] }
+            54: { valves: [1, 2, 3], label: '1-2-3' }, // F#3
+            55: { valves: [1, 3],    label: '1-3' },   // G3
+            56: { valves: [2, 3],    label: '2-3' },   // Ab3 / G#3
+            57: { valves: [1, 2],    label: '1-2' },   // A3
+            58: { valves: [1],       label: '1' },     // Bb3
+            59: { valves: [2],       label: '2' },     // B3
+            60: { valves: [],        label: '0 (open)' }, // C4
+            61: { valves: [1, 2, 3], label: '1-2-3' }, // C#4 / Db4
+            62: { valves: [1, 3],    label: '1-3' },   // D4
+            63: { valves: [2, 3],    label: '2-3' },   // Eb4 / D#4
+            64: { valves: [1, 2],    label: '1-2' },   // E4
+            65: { valves: [1],       label: '1' },     // F4
+            66: { valves: [2],       label: '2' },     // F#4 / Gb4
+            67: { valves: [],        label: '0 (open)' }, // G4
+            68: { valves: [2, 3],    label: '2-3' },   // Ab4 / G#4
+            69: { valves: [1, 2],    label: '1-2' },   // A4
+            70: { valves: [1],       label: '1' },     // Bb4
+            71: { valves: [2],       label: '2' },     // B4
+            72: { valves: [],        label: '0 (open)' }, // C5
+            73: { valves: [1, 2],    label: '1-2' },   // C#5 / Db5
+            74: { valves: [1],       label: '1' },     // D5
+            75: { valves: [2],       label: '2' },     // Eb5 / D#5
+            76: { valves: [],        label: '0 (open)' }, // E5
+            77: { valves: [1],       label: '1' },     // F5
+            78: { valves: [2],       label: '2' },     // F#5 / Gb5
+            79: { valves: [],        label: '0 (open)' }, // G5
+            80: { valves: [2, 3],    label: '2-3' },   // Ab5 / G#5
+            81: { valves: [1, 2],    label: '1-2' },   // A5
+            82: { valves: [1],       label: '1' },     // Bb5
+            83: { valves: [2],       label: '2' },     // B5
+            84: { valves: [],        label: '0 (open)' }  // C6
         };
 
-        const KEYBOARD_MAP = {
-            'a': 60, 'w': 61, 's': 62, 'e': 63, 'd': 64, 'f': 65, 't': 66,
-            'g': 67, 'y': 68, 'h': 69, 'u': 70, 'j': 71,
-            'k': 72, 'o': 73, 'l': 74, 'p': 75, ';': 76, "'": 77, ']': 78,
-            'z': 79, '1': 80, 'x': 81, '2': 82, 'c': 83
-        };
+        function getNoteInfo(midi, mode) {
+            const pc = ((midi % 12) + 12) % 12;
+            const octave = Math.floor(midi / 12) - 1;
+            const nameList = mode === 'sharp' ? SHARP_NAMES : FLAT_NAMES;
+            const diatonicIdx = mode === 'sharp' ? SHARP_DIATONIC[pc] : FLAT_DIATONIC[pc];
+            const accidental = mode === 'sharp' ? SHARP_ACC[pc] : FLAT_ACC[pc];
+            // Diatonische stap t.o.v. E4 (onderste lijn van de G-sleutel: E4 = 4*7 + 2 = 30)
+            const absDiatonic = octave * 7 + diatonicIdx;
+            const stepsFromE4 = absDiatonic - 30;
+            const freq = 440 * Math.pow(2, (midi - 69) / 12);
+
+            return {
+                midi,
+                name: nameList[pc],
+                fullName: `${nameList[pc]}${octave}`,
+                octave,
+                accidental,
+                stepsFromE4,
+                freq
+            };
+        }
+
+        function getTrumpetFingering(writtenMidi) {
+            if (TRUMPET_FINGERINGS[writtenMidi]) {
+                return TRUMPET_FINGERINGS[writtenMidi];
+            }
+            return { valves: [], label: '—' };
+        }
 
         /**
          * ============================================================================
@@ -442,40 +988,27 @@
          * ============================================================================
          */
         const state = {
-            accidentalMode: 'sharp', // 'sharp' of 'flat'
-            soundMode: 'piano',      // 'piano' of 'trumpet'
-            showKeyHints: true,
-            showValvesOnScore: true,
-            bpm: 96,
-            beatsPerMeasure: 4,      // 4 (4/4) of 3 (3/4)
-            countInEnabled: true,
-
-            // Metronoom & Transport Status
-            isMetronomeRunning: false,
+            soundType: 'piano',      // 'piano' | 'trumpet'
+            accidentalMode: 'sharp', // 'sharp' | 'flat'
+            bpm: 100,
+            beatsPerMeasure: 4,
             isRecording: false,
             isCountingIn: false,
             isPlayingBack: false,
             playbackIndex: -1,
-
-            // Opname variabelen
-            recordedEvents: [],      // Array van { type: 'note'|'rest', midi: number|null, beats: number }
-            recordStartTime: 0,      // AudioContext tijdstip waarop maat 1 tel 1 start
-            lastEventEndBeat: 0,     // Positie in kwartnoten waar het vorige event eindigde
-            currentActiveNote: null, // { midi, startBeat }
-
-            // Huidig ingedrukte toetsen
-            pressedKeys: new Set()
+            recordedEvents: [],      // [{ type: 'note'|'rest', midi: number|null, beats: number }]
+            showValves: true
         };
 
         /**
          * ============================================================================
-         * 3. WEB AUDIO API SYNTHESIZER (PIANO, TROMPET & METRONOOM KLIK)
+         * 3. WEB AUDIO API SYNTHESIZER (PIANO, TROMPET & METRONOOM)
          * ============================================================================
          */
         let audioCtx = null;
-        const activeOscillators = new Map();
+        const activeVoices = new Map();
 
-        function initAudio() {
+        function ensureAudio() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioContextClass();
@@ -485,618 +1018,831 @@
             }
         }
 
-        function midiToFreq(midi) {
-            return 440 * Math.pow(2, (midi - 69) / 12);
-        }
-
-        // Metronoom geluid (hoge houtblok-tik op tel 1, zachtere tik op overige tellen)
-        function playMetronomeClick(time, isAccent, isCountIn = false) {
-            initAudio();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'triangle';
-            const freq = isAccent ? (isCountIn ? 1320 : 1100) : 780;
-            osc.frequency.setValueAtTime(freq, time);
-            osc.frequency.exponentialRampToValueAtTime(freq * 0.5, time + 0.045);
-
-            gain.gain.setValueAtTime(0.001, time);
-            gain.gain.linearRampToValueAtTime(isAccent ? 0.42 : 0.24, time + 0.004);
-            gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(time);
-            osc.stop(time + 0.06);
-        }
-
-        function playNoteAudio(midi, durationSec = null) {
-            initAudio();
-            stopNoteAudio(midi);
+        function startNoteSound(midi) {
+            ensureAudio();
+            stopNoteSound(midi);
 
             const now = audioCtx.currentTime;
-            const freq = midiToFreq(midi);
+            const freq = 440 * Math.pow(2, (midi - 69) / 12);
             const masterGain = audioCtx.createGain();
             masterGain.connect(audioCtx.destination);
 
-            const nodesToStop = [];
-
-            if (state.soundMode === 'piano') {
-                const harmonics = [
-                    { ratio: 1, type: 'triangle', gain: 0.55, decay: 1.8 },
-                    { ratio: 2, type: 'sine',     gain: 0.25, decay: 1.2 },
-                    { ratio: 3, type: 'sine',     gain: 0.12, decay: 0.8 },
-                    { ratio: 4, type: 'sine',     gain: 0.06, decay: 0.5 }
-                ];
-
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(Math.min(freq * 6, 5500), now);
-                filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.5, 400), now + 1.5);
-                filter.connect(masterGain);
-
-                masterGain.gain.setValueAtTime(0.001, now);
-                masterGain.gain.linearRampToValueAtTime(0.55, now + 0.012);
-                masterGain.gain.exponentialRampToValueAtTime(0.001, now + 2.2);
-
-                harmonics.forEach(h => {
-                    const osc = audioCtx.createOscillator();
-                    const hGain = audioCtx.createGain();
-                    osc.type = h.type;
-                    osc.frequency.setValueAtTime(freq * h.ratio, now);
-
-                    hGain.gain.setValueAtTime(h.gain, now);
-                    hGain.gain.exponentialRampToValueAtTime(0.0001, now + h.decay);
-
-                    osc.connect(hGain);
-                    hGain.connect(filter);
-                    osc.start(now);
-                    nodesToStop.push(osc);
-                });
-            } else {
-                // Trompet koper-synthese
+            if (state.soundType === 'piano') {
+                // Warme harmonische + FM piano-synthese
                 const osc1 = audioCtx.createOscillator();
                 const osc2 = audioCtx.createOscillator();
-                osc1.type = 'sawtooth';
-                osc2.type = 'sawtooth';
-                osc1.frequency.setValueAtTime(freq, now);
-                osc2.frequency.setValueAtTime(freq * 1.002, now);
+                const modOsc = audioCtx.createOscillator();
+                const modGain = audioCtx.createGain();
+                const filter = audioCtx.createBiquadFilter();
 
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+
+                modOsc.type = 'sine';
+                modOsc.frequency.setValueAtTime(freq * 3, now);
+                modGain.gain.setValueAtTime(freq * 0.65, now);
+                modGain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(Math.min(4800, freq * 8), now);
+                filter.frequency.exponentialRampToValueAtTime(Math.max(400, freq * 1.8), now + 1.4);
+
+                const osc2Gain = audioCtx.createGain();
+                osc2Gain.gain.setValueAtTime(0.22, now);
+                osc2Gain.gain.exponentialRampToValueAtTime(0.02, now + 0.9);
+
+                masterGain.gain.setValueAtTime(0.001, now);
+                masterGain.gain.linearRampToValueAtTime(0.38, now + 0.012);
+                masterGain.gain.exponentialRampToValueAtTime(0.08, now + 0.9);
+                masterGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
+
+                modOsc.connect(modGain);
+                modGain.connect(osc1.frequency);
+
+                osc1.connect(filter);
+                osc2.connect(osc2Gain);
+                osc2Gain.connect(filter);
+                filter.connect(masterGain);
+
+                osc1.start(now);
+                osc2.start(now);
+                modOsc.start(now);
+
+                activeVoices.set(midi, {
+                    oscs: [osc1, osc2, modOsc],
+                    gain: masterGain
+                });
+            } else {
+                // Koperachtige Trompet-synthese (zaagtand + formant bandpass + vibrato)
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
                 const vibrato = audioCtx.createOscillator();
                 const vibratoGain = audioCtx.createGain();
-                vibrato.frequency.setValueAtTime(5.2, now);
-                vibratoGain.gain.setValueAtTime(0, now);
-                vibratoGain.gain.linearRampToValueAtTime(freq * 0.006, now + 0.35);
+                const filter = audioCtx.createBiquadFilter();
+
+                osc1.type = 'sawtooth';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'sawtooth';
+                osc2.frequency.setValueAtTime(freq * 1.003, now);
+
+                vibrato.type = 'sine';
+                vibrato.frequency.setValueAtTime(5.4, now);
+                vibratoGain.gain.setValueAtTime(0.01, now);
+                vibratoGain.gain.linearRampToValueAtTime(freq * 0.012, now + 0.35);
+
+                filter.type = 'lowpass';
+                filter.Q.setValueAtTime(2.6, now);
+                filter.frequency.setValueAtTime(freq * 1.4, now);
+                filter.frequency.linearRampToValueAtTime(Math.min(4200, freq * 5.2), now + 0.085);
+
+                masterGain.gain.setValueAtTime(0.001, now);
+                masterGain.gain.linearRampToValueAtTime(0.28, now + 0.055);
+                masterGain.gain.linearRampToValueAtTime(0.23, now + 0.16);
+
                 vibrato.connect(vibratoGain);
                 vibratoGain.connect(osc1.frequency);
                 vibratoGain.connect(osc2.frequency);
-
-                const filter = audioCtx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.Q.setValueAtTime(2.4, now);
-                filter.frequency.setValueAtTime(freq * 1.2, now);
-                filter.frequency.exponentialRampToValueAtTime(Math.min(freq * 5.5, 4200), now + 0.08);
-                filter.frequency.exponentialRampToValueAtTime(Math.min(freq * 3.8, 3200), now + 0.35);
 
                 osc1.connect(filter);
                 osc2.connect(filter);
                 filter.connect(masterGain);
 
-                masterGain.gain.setValueAtTime(0.001, now);
-                masterGain.gain.linearRampToValueAtTime(0.42, now + 0.05);
-                masterGain.gain.linearRampToValueAtTime(0.34, now + 0.18);
-
                 osc1.start(now);
                 osc2.start(now);
                 vibrato.start(now);
-                nodesToStop.push(osc1, osc2, vibrato);
-            }
 
-            activeOscillators.set(midi, { masterGain, nodesToStop });
-
-            if (durationSec !== null) {
-                setTimeout(() => stopNoteAudio(midi), durationSec * 1000);
-            }
-        }
-
-        function stopNoteAudio(midi) {
-            const active = activeOscillators.get(midi);
-            if (active && audioCtx) {
-                const now = audioCtx.currentTime;
-                const releaseTime = state.soundMode === 'piano' ? 0.22 : 0.11;
-                active.masterGain.gain.cancelScheduledValues(now);
-                active.masterGain.gain.setValueAtTime(Math.max(active.masterGain.gain.value, 0.001), now);
-                active.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
-
-                setTimeout(() => {
-                    active.nodesToStop.forEach(node => {
-                        try { node.stop(); node.disconnect(); } catch (e) {}
-                    });
-                }, releaseTime * 1000 + 30);
-
-                activeOscillators.delete(midi);
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 4. METRONOOM SCHEDULER (LOOKAHEAD TIMING)
-         * ============================================================================
-         */
-        let metronomeTimerId = null;
-        let nextNoteTime = 0.0;
-        let currentBeatInBar = 0;
-        let countInBeatsRemaining = 0;
-
-        function getSecondsPerBeat() {
-            return 60.0 / state.bpm;
-        }
-
-        function updateBeatDots(beatIndex, isCountIn = false) {
-            const dots = document.querySelectorAll('#beat-indicators .beat-dot');
-            dots.forEach((dot, idx) => {
-                dot.classList.remove('active-accent', 'active-normal');
-                if (idx >= state.beatsPerMeasure) {
-                    dot.classList.add('hidden');
-                } else {
-                    dot.classList.remove('hidden');
-                    if (idx === beatIndex) {
-                        dot.classList.add(idx === 0 ? 'active-accent' : 'active-normal');
-                    }
-                }
-            });
-
-            if (isCountIn) {
-                document.getElementById('status-badge').textContent = `Aftellen: ${beatIndex + 1}...`;
-                document.getElementById('status-badge').className = 'text-xs font-bold text-amber-400 mr-1';
-            }
-        }
-
-        function clearBeatDots() {
-            document.querySelectorAll('#beat-indicators .beat-dot').forEach((dot, idx) => {
-                dot.classList.remove('active-accent', 'active-normal');
-                dot.classList.toggle('hidden', idx >= state.beatsPerMeasure);
-            });
-        }
-
-        function schedulerTick() {
-            const scheduleAheadTime = 0.1; // 100ms vooruit plannen
-            while (nextNoteTime < audioCtx.currentTime + scheduleAheadTime) {
-                const beatToSchedule = currentBeatInBar;
-                const scheduledTime = nextNoteTime;
-                const isCountInTick = countInBeatsRemaining > 0;
-
-                // Geluid plannen
-                playMetronomeClick(scheduledTime, beatToSchedule === 0, isCountInTick);
-
-                // Visuele feedback synchroniseren met exacte tijd
-                const delayMs = Math.max(0, (scheduledTime - audioCtx.currentTime) * 1000);
-                setTimeout(() => {
-                    if (!state.isMetronomeRunning && !state.isRecording) return;
-                    updateBeatDots(beatToSchedule, isCountInTick);
-
-                    if (isCountInTick && countInBeatsRemaining === 0 && !state.isCountingIn) {
-                        document.getElementById('status-badge').textContent = '● OPNAME LOOPT';
-                        document.getElementById('status-badge').className = 'text-xs font-bold text-rose-400 mr-1 animate-pulse';
-                    }
-                }, delayMs);
-
-                // Count-in aftellen
-                if (countInBeatsRemaining > 0) {
-                    countInBeatsRemaining--;
-                    if (countInBeatsRemaining === 0) {
-                        // Exact op de volgende tel start de daadwerkelijke opname!
-                        state.recordStartTime = nextNoteTime + getSecondsPerBeat();
-                        setTimeout(() => {
-                            state.isCountingIn = false;
-                            document.getElementById('status-badge').textContent = '● OPNAME LOOPT';
-                            document.getElementById('status-badge').className = 'text-xs font-bold text-rose-400 mr-1 animate-pulse';
-                        }, Math.max(0, (state.recordStartTime - audioCtx.currentTime) * 1000));
-                    }
-                }
-
-                nextNoteTime += getSecondsPerBeat();
-                currentBeatInBar = (currentBeatInBar + 1) % state.beatsPerMeasure;
-            }
-        }
-
-        function startMetronome(withCountIn = false) {
-            initAudio();
-            stopMetronome();
-
-            state.isMetronomeRunning = true;
-            currentBeatInBar = 0;
-            nextNoteTime = audioCtx.currentTime + 0.05;
-
-            if (withCountIn) {
-                state.isCountingIn = true;
-                countInBeatsRemaining = state.beatsPerMeasure;
-            } else {
-                state.isCountingIn = false;
-                countInBeatsRemaining = 0;
-                state.recordStartTime = nextNoteTime;
-            }
-
-            document.getElementById('metronome-btn-label').textContent = 'Metronoom: AAN';
-            document.getElementById('btn-metronome-toggle').classList.add('border-amber-500', 'bg-slate-800');
-
-            metronomeTimerId = setInterval(schedulerTick, 25);
-        }
-
-        function stopMetronome() {
-            state.isMetronomeRunning = false;
-            state.isCountingIn = false;
-            if (metronomeTimerId) {
-                clearInterval(metronomeTimerId);
-                metronomeTimerId = null;
-            }
-            clearBeatDots();
-            document.getElementById('metronome-btn-label').textContent = 'Metronoom: UIT';
-            document.getElementById('btn-metronome-toggle').classList.remove('border-amber-500');
-            if (!state.isRecording && !state.isPlayingBack) {
-                document.getElementById('status-badge').textContent = 'Klaar';
-                document.getElementById('status-badge').className = 'text-xs font-semibold text-slate-400 mr-1';
-            }
-        }
-
-        /**
-         * ============================================================================
-         * 5. KWANTISATIE & OPNAME LOGICA (HELE, HALVE, KWART & ACHTSTE NOTEN/RUSTEN)
-         * ============================================================================
-         */
-        // Rondt een tijdsduur in kwartnoten af naar de dichtstbijzijnde standaard muziekwaarde
-        function quantizeBeats(rawBeats) {
-            // Standaard waarden in kwartnoten: 0.5 (achtste), 1 (kwart), 2 (halve), 3 (gepunteerde halve), 4 (hele)
-            const allowed = state.beatsPerMeasure === 4
-                ? [0.5, 1, 2, 3, 4]
-                : [0.5, 1, 2, 3];
-
-            let closest = allowed[0];
-            let minDiff = Math.abs(rawBeats - closest);
-            for (const val of allowed) {
-                const diff = Math.abs(rawBeats - val);
-                if (diff < minDiff) {
-                    minDiff = diff;
-                    closest = val;
-                }
-            }
-            return closest;
-        }
-
-        // Voegt een event toe en splitst het netjes als het over een maatstreep heen gaat
-        function appendQuantizedEvent(type, midi, totalBeats) {
-            let remaining = totalBeats;
-            while (remaining > 0.01) {
-                const currentBeatInMeasure = state.lastEventEndBeat % state.beatsPerMeasure;
-                const spaceLeftInMeasure = state.beatsPerMeasure - currentBeatInMeasure;
-
-                // Zorg dat een noot of rust netjes binnen de maat blijft (of opgesplitst wordt)
-                let chunk = Math.min(remaining, spaceLeftInMeasure);
-                // Zorg dat chunk een geldige muzikale waarde is (0.5, 1, 2, 3, 4)
-                chunk = quantizeBeats(chunk);
-                if (chunk > spaceLeftInMeasure) {
-                    chunk = spaceLeftInMeasure >= 1 ? Math.floor(spaceLeftInMeasure) : 0.5;
-                }
-
-                state.recordedEvents.push({
-                    type,
-                    midi: type === 'note' ? midi : null,
-                    beats: chunk
+                activeVoices.set(midi, {
+                    oscs: [osc1, osc2, vibrato],
+                    gain: masterGain
                 });
-
-                state.lastEventEndBeat += chunk;
-                remaining -= chunk;
             }
-            updateTransportButtons();
-            renderFullScore();
         }
 
-        function handleRecordNoteStart(midi) {
-            if (!state.isRecording || state.isCountingIn) return;
+        function stopNoteSound(midi) {
+            const voice = activeVoices.get(midi);
+            if (!voice || !audioCtx) return;
 
             const now = audioCtx.currentTime;
-            const secPerBeat = getSecondsPerBeat();
-            // Bereken op welke tel (afgerond op achtste noten = 0.5 tel) de noot begint
-            const elapsedBeats = Math.max(0, (now - state.recordStartTime) / secPerBeat);
-            const quantizedStartBeat = Math.round(elapsedBeats * 2) / 2;
-
-            // Als er stilte was sinds de vorige noot (of sinds maat 1 tel 1), voeg eerst rusten toe
-            const gapBeats = quantizedStartBeat - state.lastEventEndBeat;
-            if (gapBeats >= 0.5) {
-                appendQuantizedEvent('rest', null, gapBeats);
+            try {
+                voice.gain.gain.cancelScheduledValues(now);
+                voice.gain.gain.setValueAtTime(Math.max(0.001, voice.gain.gain.value), now);
+                voice.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+                voice.oscs.forEach(o => o.stop(now + 0.14));
+            } catch (e) {
+                // Negeer als oscillator al gestopt was
             }
-
-            state.currentActiveNote = {
-                midi,
-                startBeat: state.lastEventEndBeat
-            };
+            activeVoices.delete(midi);
         }
 
-        function handleRecordNoteEnd(midi) {
-            if (!state.isRecording || !state.currentActiveNote) return;
-            if (state.currentActiveNote.midi !== midi) return;
-
+        function playMetronomeClick(isAccent) {
+            ensureAudio();
             const now = audioCtx.currentTime;
-            const secPerBeat = getSecondsPerBeat();
-            const currentElapsedBeats = Math.max(0, (now - state.recordStartTime) / secPerBeat);
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
 
-            const rawDuration = Math.max(0.4, currentElapsedBeats - state.currentActiveNote.startBeat);
-            const quantizedDuration = quantizeBeats(rawDuration);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(isAccent ? 1320 : 880, now);
+            osc.frequency.exponentialRampToValueAtTime(isAccent ? 660 : 440, now + 0.045);
 
-            appendQuantizedEvent('note', midi, quantizedDuration);
-            state.currentActiveNote = null;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(isAccent ? 0.35 : 0.22, now + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.075);
+        }
+
+        /**
+         * ============================================================================
+         * 4. LIVE DISPLAYS & MINI-NOTENBALKEN
+         * ============================================================================
+         */
+        function renderMiniStaff(svgId, noteInfo, accentColor) {
+            const svg = document.getElementById(svgId);
+            const e4Y = 72;
+            const spacing = 9;
+            let html = '';
+
+            // 5 notenbalklijnen
+            for (let i = 0; i < 5; i++) {
+                const y = e4Y - i * spacing;
+                html += `<line x1="16" y1="${y}" x2="224" y2="${y}" stroke="#94a3b8" stroke-width="1.2" />`;
+            }
+
+            // G-sleutel
+            html += `<text x="22" y="${e4Y + 4}" font-size="54" fill="#1e293b" font-family="serif">𝄞</text>`;
+
+            if (!noteInfo) {
+                html += `<text x="135" y="${e4Y - 14}" font-size="11" fill="#94a3b8" text-anchor="middle">Druk op een toets...</text>`;
+                svg.innerHTML = html;
+                return;
+            }
+
+            const noteX = 138;
+            const noteY = e4Y - noteInfo.stepsFromE4 * (spacing / 2);
+
+            // Hulplijntjes onder (bijv. C4) of boven (bijv. A5, B5, C6)
+            if (noteInfo.stepsFromE4 <= -2) {
+                for (let s = -2; s >= noteInfo.stepsFromE4; s -= 2) {
+                    const ly = e4Y - s * (spacing / 2);
+                    html += `<line x1="${noteX - 13}" y1="${ly}" x2="${noteX + 13}" y2="${ly}" stroke="#334155" stroke-width="1.3" />`;
+                }
+            } else if (noteInfo.stepsFromE4 >= 10) {
+                for (let s = 10; s <= noteInfo.stepsFromE4; s += 2) {
+                    const ly = e4Y - s * (spacing / 2);
+                    html += `<line x1="${noteX - 13}" y1="${ly}" x2="${noteX + 13}" y2="${ly}" stroke="#334155" stroke-width="1.3" />`;
+                }
+            }
+
+            // Voorteken (# of b)
+            if (noteInfo.accidental) {
+                html += `<text x="${noteX - 16}" y="${noteY + 5}" font-size="17" font-weight="800" fill="${accentColor}">${noteInfo.accidental}</text>`;
+            }
+
+            // Nootkop + stok
+            html += `<ellipse cx="${noteX}" cy="${noteY}" rx="6.5" ry="4.6" transform="rotate(-18 ${noteX} ${noteY})" fill="${accentColor}" />`;
+            if (noteInfo.stepsFromE4 < 4) {
+                html += `<line x1="${noteX + 5.8}" y1="${noteY}" x2="${noteX + 5.8}" y2="${noteY - 26}" stroke="${accentColor}" stroke-width="1.8" />`;
+            } else {
+                html += `<line x1="${noteX - 5.8}" y1="${noteY}" x2="${noteX - 5.8}" y2="${noteY + 26}" stroke="${accentColor}" stroke-width="1.8" />`;
+            }
+
+            svg.innerHTML = html;
+        }
+
+        function updateLiveMonitor(midi) {
+            if (midi === null) {
+                document.getElementById('live-piano-note').textContent = '—';
+                document.getElementById('live-piano-freq').textContent = 'Klaar om te spelen';
+                document.getElementById('live-trumpet-note').textContent = '—';
+                document.getElementById('live-trumpet-info').textContent = 'Klinkt 1 toon lager';
+                document.getElementById('fingering-text').textContent = 'Greep: —';
+                [1, 2, 3].forEach(v => document.getElementById(`valve-${v}`).classList.remove('pressed'));
+                renderMiniStaff('mini-staff-piano', null, '#4f46e5');
+                renderMiniStaff('mini-staff-trumpet', null, '#d97706');
+                return;
+            }
+
+            const pianoInfo = getNoteInfo(midi, state.accidentalMode);
+            const trumpetMidi = midi + 2; // Bes-trompet staat een grote secunde hoger genoteerd
+            const trumpetInfo = getNoteInfo(trumpetMidi, state.accidentalMode);
+            const fingering = getTrumpetFingering(trumpetMidi);
+
+            document.getElementById('live-piano-note').textContent = pianoInfo.fullName;
+            document.getElementById('live-piano-freq').textContent = `${pianoInfo.freq.toFixed(1)} Hz`;
+
+            document.getElementById('live-trumpet-note').textContent = trumpetInfo.fullName;
+            document.getElementById('live-trumpet-info').textContent = `Klinkt als ${pianoInfo.fullName}`;
+
+            document.getElementById('fingering-text').textContent = `Greep: ${fingering.label}`;
+            [1, 2, 3].forEach(v => {
+                const el = document.getElementById(`valve-${v}`);
+                if (fingering.valves.includes(v)) {
+                    el.classList.add('pressed');
+                } else {
+                    el.classList.remove('pressed');
+                }
+            });
+
+            renderMiniStaff('mini-staff-piano', pianoInfo, '#4f46e5');
+            renderMiniStaff('mini-staff-trumpet', trumpetInfo, '#d97706');
+        }
+
+        /**
+         * ============================================================================
+         * 5. INTERACTIEF KLAVIER (C4 = 60 t/m B5 = 83)
+         * ============================================================================
+         */
+        const KEYBOARD_MAP = {
+            'a': 60, // C4
+            'w': 61, // C#4
+            's': 62, // D4
+            'e': 63, // D#4
+            'd': 64, // E4
+            'f': 65, // F4
+            't': 66, // F#4
+            'g': 67, // G4
+            'y': 68, // G#4
+            'h': 69, // A4
+            'u': 70, // A#4
+            'j': 71, // B4
+            'k': 72, // C5
+            'o': 73, // C#5
+            'l': 74, // D5
+            'p': 75, // D#5
+            ';': 76  // E5
+        };
+
+        const MIDI_TO_KEY_LABEL = Object.entries(KEYBOARD_MAP).reduce((acc, [key, midi]) => {
+            acc[midi] = key.toUpperCase();
+            return acc;
+        }, {});
+
+        const keyElements = new Map();
+        const pressedMidis = new Set();
+
+        function buildKeyboard() {
+            const container = document.getElementById('piano-keyboard');
+            container.innerHTML = '';
+            keyElements.clear();
+
+            const whiteLayer = document.createElement('div');
+            whiteLayer.className = 'white-keys-layer';
+
+            const blackLayer = document.createElement('div');
+            blackLayer.className = 'black-keys-layer';
+
+            const whiteMidis = [];
+            for (let m = 60; m <= 83; m++) {
+                const pc = m % 12;
+                if (![1, 3, 6, 8, 10].includes(pc)) {
+                    whiteMidis.push(m);
+                }
+            }
+
+            // Witte toetsen (14 stuks: C4 t/m B5)
+            whiteMidis.forEach(midi => {
+                const info = getNoteInfo(midi, state.accidentalMode);
+                const keyDiv = document.createElement('div');
+                keyDiv.className = 'white-key';
+                keyDiv.dataset.midi = midi;
+
+                const shortcut = MIDI_TO_KEY_LABEL[midi] || '';
+                keyDiv.innerHTML = `
+                    <span class="key-note-label">${info.fullName}</span>
+                    ${shortcut ? `<span class="key-shortcut-label">${shortcut}</span>` : ''}
+                `;
+
+                bindKeyEvents(keyDiv, midi);
+                whiteLayer.appendChild(keyDiv);
+                keyElements.set(midi, keyDiv);
+            });
+
+            // Zwarte toetsen (10 stuks)
+            const totalWhite = whiteMidis.length;
+            const whiteWidthPct = 100 / totalWhite;
+            const blackWidthPct = whiteWidthPct * 0.62;
+
+            whiteMidis.forEach((wMidi, wIdx) => {
+                const nextMidi = wMidi + 1;
+                const nextPc = nextMidi % 12;
+                if ([1, 3, 6, 8, 10].includes(nextPc) && nextMidi <= 83) {
+                    const info = getNoteInfo(nextMidi, state.accidentalMode);
+                    const bDiv = document.createElement('div');
+                    bDiv.className = 'black-key';
+                    bDiv.dataset.midi = nextMidi;
+                    bDiv.style.width = `${blackWidthPct}%`;
+                    bDiv.style.left = `${(wIdx + 1) * whiteWidthPct - blackWidthPct / 2}%`;
+
+                    const shortcut = MIDI_TO_KEY_LABEL[nextMidi] || '';
+                    bDiv.innerHTML = `
+                        <span class="key-note-label">${info.name}</span>
+                        ${shortcut ? `<span class="key-shortcut-label">${shortcut}</span>` : ''}
+                    `;
+
+                    bindKeyEvents(bDiv, nextMidi);
+                    blackLayer.appendChild(bDiv);
+                    keyElements.set(nextMidi, bDiv);
+                }
+            });
+
+            container.appendChild(whiteLayer);
+            container.appendChild(blackLayer);
+        }
+
+        function bindKeyEvents(el, midi) {
+            el.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                el.setPointerCapture(e.pointerId);
+                triggerNoteOn(midi);
+            });
+
+            el.addEventListener('pointerup', (e) => {
+                e.preventDefault();
+                triggerNoteOff(midi);
+            });
+
+            el.addEventListener('pointercancel', () => {
+                triggerNoteOff(midi);
+            });
+        }
+
+        function highlightKey(midi, isActive) {
+            const el = keyElements.get(midi);
+            if (!el) return;
+            if (isActive) {
+                el.classList.add('active');
+            } else {
+                el.classList.remove('active');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 6. OPNAME, METRONOOM & RITMISCHE KWANTISATIE
+         * ============================================================================
+         */
+        let metroTimer = null;
+        let currentBeatCount = 0;
+        let recordStartTimeMs = 0;
+        let rawRecordedNotes = [];
+        let activeRecNote = null;
+
+        function triggerNoteOn(midi) {
+            if (pressedMidis.has(midi)) return;
+            pressedMidis.add(midi);
+
+            highlightKey(midi, true);
+            startNoteSound(midi);
+            updateLiveMonitor(midi);
+
+            if (state.isRecording && !state.isCountingIn) {
+                const nowMs = performance.now();
+                // Sluit eventuele vorige nog lopende opnamenoot af
+                if (activeRecNote) {
+                    activeRecNote.endMs = nowMs;
+                    rawRecordedNotes.push(activeRecNote);
+                }
+                activeRecNote = {
+                    midi,
+                    startMs: nowMs,
+                    endMs: null
+                };
+            }
+        }
+
+        function triggerNoteOff(midi) {
+            if (!pressedMidis.has(midi)) return;
+            pressedMidis.delete(midi);
+
+            highlightKey(midi, false);
+            stopNoteSound(midi);
+
+            if (state.isRecording && !state.isCountingIn && activeRecNote && activeRecNote.midi === midi) {
+                activeRecNote.endMs = performance.now();
+                rawRecordedNotes.push(activeRecNote);
+                activeRecNote = null;
+            }
+        }
+
+        function updateBeatLamps(activeBeat) {
+            const lamps = document.querySelectorAll('.beat-lamp');
+            lamps.forEach(lamp => {
+                const b = parseInt(lamp.dataset.beat, 10);
+                lamp.style.display = b <= state.beatsPerMeasure ? 'flex' : 'none';
+                lamp.classList.remove('lit-accent', 'lit-normal');
+                if (b === activeBeat) {
+                    lamp.classList.add(b === 1 ? 'lit-accent' : 'lit-normal');
+                }
+            });
         }
 
         function startRecording() {
-            stopPlayback();
-            state.recordedEvents = [];
-            state.lastEventEndBeat = 0;
-            state.currentActiveNote = null;
-            renderFullScore();
+            stopAllTransport();
+            ensureAudio();
 
             state.isRecording = true;
-            updateTransportButtons();
+            state.isCountingIn = true;
+            rawRecordedNotes = [];
+            activeRecNote = null;
+            currentBeatCount = 0;
 
-            const useCountIn = document.getElementById('chk-count-in').checked;
-            if (!useCountIn) {
-                document.getElementById('status-badge').textContent = '● OPNAME LOOPT';
-                document.getElementById('status-badge').className = 'text-xs font-bold text-rose-400 mr-1 animate-pulse';
+            const recBtn = document.getElementById('btn-record');
+            recBtn.classList.add('recording');
+            recBtn.disabled = true;
+            document.getElementById('btn-stop').disabled = false;
+            document.getElementById('btn-play').disabled = true;
+
+            const beatDurationMs = (60 / state.bpm) * 1000;
+            const totalCountInBeats = state.beatsPerMeasure;
+
+            function tick() {
+                if (!state.isRecording) return;
+
+                const beatInMeasure = (currentBeatCount % state.beatsPerMeasure) + 1;
+                playMetronomeClick(beatInMeasure === 1);
+                updateBeatLamps(beatInMeasure);
+
+                if (currentBeatCount < totalCountInBeats) {
+                    const remaining = totalCountInBeats - currentBeatCount;
+                    document.getElementById('status-text').innerHTML =
+                        `⏳ <strong>Aftellen:</strong> nog ${remaining} tel${remaining > 1 ? 'len' : ''}... Maak je klaar!`;
+                } else {
+                    if (state.isCountingIn) {
+                        state.isCountingIn = false;
+                        recordStartTimeMs = performance.now();
+                    }
+                    const recMeasure = Math.floor((currentBeatCount - totalCountInBeats) / state.beatsPerMeasure) + 1;
+                    document.getElementById('status-text').innerHTML =
+                        `🔴 <strong>Opname bezig (Maat ${recMeasure}):</strong> Speel op de maat en klik op <strong>Stop</strong> als je klaar bent.`;
+                }
+
+                currentBeatCount++;
             }
-            startMetronome(useCountIn);
+
+            tick();
+            metroTimer = setInterval(tick, beatDurationMs);
         }
 
-        function stopRecordingAndPlayback() {
-            if (state.isRecording && state.currentActiveNote) {
-                handleRecordNoteEnd(state.currentActiveNote.midi);
+        function quantizeRecording(notes, recordEndMs) {
+            const beatMs = (60 / state.bpm) * 1000;
+            if (notes.length === 0) return [];
+
+            // Zet milliseconden om naar gekwantiseerde achtste-noot eenheden (0.5 tel)
+            const quantizeHalfBeats = (ms) => Math.max(1, Math.round((ms / beatMs) * 2));
+            const quantizePosHalfBeats = (ms) => Math.max(0, Math.round((ms / beatMs) * 2));
+
+            const timeline = [];
+            let cursorHalfBeats = 0;
+
+            notes.forEach(n => {
+                const startHalf = quantizePosHalfBeats(n.startMs - recordStartTimeMs);
+                const durHalf = quantizeHalfBeats((n.endMs || recordEndMs) - n.startMs);
+
+                // Voeg rust in als er een stilte vóór deze noot zat
+                if (startHalf > cursorHalfBeats) {
+                    timeline.push({
+                        type: 'rest',
+                        midi: null,
+                        halfBeats: startHalf - cursorHalfBeats
+                    });
+                    cursorHalfBeats = startHalf;
+                }
+
+                timeline.push({
+                    type: 'note',
+                    midi: n.midi,
+                    halfBeats: durHalf
+                });
+                cursorHalfBeats += durHalf;
+            });
+
+            // Vul de laatste maat aan met rusten tot een volledige maat
+            const measureHalfBeats = state.beatsPerMeasure * 2;
+            const remainder = cursorHalfBeats % measureHalfBeats;
+            if (remainder > 0) {
+                timeline.push({
+                    type: 'rest',
+                    midi: null,
+                    halfBeats: measureHalfBeats - remainder
+                });
             }
-            state.isRecording = false;
-            state.isCountingIn = false;
-            stopPlayback();
-            stopMetronome();
-            updateTransportButtons();
-            renderFullScore();
+
+            // Splits events op maatgrenzen en standaard nootwaarden (4, 3, 2, 1.5, 1, 0.5 tellen)
+            const finalEvents = [];
+            let posInMeasureHalf = 0;
+
+            timeline.forEach(item => {
+                let remainingHalf = item.halfBeats;
+                while (remainingHalf > 0) {
+                    const spaceLeftInMeasure = measureHalfBeats - posInMeasureHalf;
+                    const chunkHalf = Math.min(remainingHalf, spaceLeftInMeasure);
+
+                    // Breek chunk op in geldige muzieknoten (in halve tellen: 8=hele, 6=gep.half, 4=half, 3=gep.kwart, 2=kwart, 1=achtste)
+                    const validDurations = [8, 6, 4, 3, 2, 1];
+                    let subRem = chunkHalf;
+                    while (subRem > 0) {
+                        const chosen = validDurations.find(d => d <= subRem) || 1;
+                        finalEvents.push({
+                            type: item.type,
+                            midi: item.midi,
+                            beats: chosen * 0.5
+                        });
+                        subRem -= chosen;
+                    }
+
+                    remainingHalf -= chunkHalf;
+                    posInMeasureHalf = (posInMeasureHalf + chunkHalf) % measureHalfBeats;
+                }
+            });
+
+            return finalEvents;
         }
 
         /**
          * ============================================================================
-         * 6. AFSPELEN VAN UITGESCHREVEN PARTITUUR MET BEWEGENDE CURSOR
+         * 7. AFSPELEN MET MEELOPENDE CURSOR & VOORBEELDLIEDJE
          * ============================================================================
          */
-        let playbackTimeouts = [];
+        let playbackTimers = [];
 
         function startPlayback() {
-            if (state.recordedEvents.length === 0) return;
-            if (state.isRecording) stopRecordingAndPlayback();
-            stopPlayback();
+            if (state.recordedEvents.length === 0) {
+                document.getElementById('status-text').innerHTML =
+                    `⚠️ Nog geen noten om af te spelen. Klik op <strong>Voorbeeldliedje</strong> of neem eerst iets op.`;
+                return;
+            }
 
-            initAudio();
+            stopAllTransport();
+            ensureAudio();
+
             state.isPlayingBack = true;
-            updateTransportButtons();
+            document.getElementById('btn-play').disabled = true;
+            document.getElementById('btn-record').disabled = true;
+            document.getElementById('btn-stop').disabled = false;
 
-            document.getElementById('status-badge').textContent = '▶ SPEELT AF';
-            document.getElementById('status-badge').className = 'text-xs font-bold text-emerald-400 mr-1';
-
-            const secPerBeat = getSecondsPerBeat();
-            let accumulatedTimeSec = 0.05;
+            const beatMs = (60 / state.bpm) * 1000;
+            let elapsedMs = 0;
 
             state.recordedEvents.forEach((ev, idx) => {
-                const durationSec = ev.beats * secPerBeat;
+                const durMs = ev.beats * beatMs;
 
-                const tStart = setTimeout(() => {
+                const startTimer = setTimeout(() => {
                     if (!state.isPlayingBack) return;
                     state.playbackIndex = idx;
                     renderFullScore();
 
-                    // Scroll partituur mee als nodig
-                    const scrollContainer = document.getElementById('score-scroll-container');
-                    const cursorEl = document.getElementById('playback-cursor');
-                    if (cursorEl && scrollContainer) {
-                        const cursorX = parseFloat(cursorEl.getAttribute('x1'));
-                        if (cursorX > scrollContainer.scrollLeft + scrollContainer.clientWidth - 120) {
-                            scrollContainer.scrollTo({ left: Math.max(0, cursorX - 180), behavior: 'smooth' });
+                    // Scroll soepel naar de actieve cursor indien nodig
+                    const cursor = document.getElementById('playback-cursor');
+                    if (cursor) {
+                        const rect = cursor.getBoundingClientRect();
+                        if (rect.top < 80 || rect.bottom > window.innerHeight - 60) {
+                            cursor.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }
                     }
 
                     if (ev.type === 'note' && ev.midi !== null) {
-                        // Highlight toets op het klavier
-                        const keyEl = document.querySelector(`[data-midi="${ev.midi}"]`);
-                        if (keyEl) keyEl.classList.add('active');
-                        updateLiveDisplays(ev.midi);
-                        playNoteAudio(ev.midi, durationSec * 0.9);
+                        highlightKey(ev.midi, true);
+                        startNoteSound(ev.midi);
+                        updateLiveMonitor(ev.midi);
 
-                        const tKeyOff = setTimeout(() => {
-                            if (keyEl) keyEl.classList.remove('active');
-                        }, durationSec * 900);
-                        playbackTimeouts.push(tKeyOff);
+                        const endTimer = setTimeout(() => {
+                            highlightKey(ev.midi, false);
+                            stopNoteSound(ev.midi);
+                        }, Math.max(80, durMs * 0.85));
+                        playbackTimers.push(endTimer);
                     }
-                }, accumulatedTimeSec * 1000);
+                }, elapsedMs);
 
-                playbackTimeouts.push(tStart);
-                accumulatedTimeSec += durationSec;
+                playbackTimers.push(startTimer);
+                elapsedMs += durMs;
             });
 
-            // Einde van afspelen
-            const tEnd = setTimeout(() => {
-                stopPlayback();
-            }, accumulatedTimeSec * 1000 + 150);
-            playbackTimeouts.push(tEnd);
+            const finishTimer = setTimeout(() => {
+                stopAllTransport();
+                document.getElementById('status-text').innerHTML =
+                    `✅ Afspelen voltooid! Klik op <strong>Exporteer als PDF</strong> om de bladmuziek op te slaan.`;
+            }, elapsedMs + 120);
+            playbackTimers.push(finishTimer);
+
+            document.getElementById('status-text').innerHTML =
+                `▶️ <strong>Bezig met afspelen...</strong> Volg de rode afspeelcursor op beide notenbalken.`;
         }
 
-        function stopPlayback() {
+        function stopAllTransport() {
+            const wasRecording = state.isRecording;
+            const wasCountingIn = state.isCountingIn;
+
+            if (metroTimer) {
+                clearInterval(metroTimer);
+                metroTimer = null;
+            }
+
+            playbackTimers.forEach(t => clearTimeout(t));
+            playbackTimers = [];
+
+            if (wasRecording && !wasCountingIn) {
+                const endMs = performance.now();
+                if (activeRecNote) {
+                    activeRecNote.endMs = endMs;
+                    rawRecordedNotes.push(activeRecNote);
+                    activeRecNote = null;
+                }
+                const quantized = quantizeRecording(rawRecordedNotes, endMs);
+                if (quantized.length > 0) {
+                    state.recordedEvents = quantized;
+                    document.getElementById('status-text').innerHTML =
+                        `✨ <strong>Opname uitgeschreven!</strong> Je melodie staat nu op de notenbalk voor Piano en Bes-Trompet.`;
+                } else {
+                    document.getElementById('status-text').innerHTML =
+                        `ℹ️ Geen gespeelde noten gedetecteerd tijdens de opname.`;
+                }
+            } else if (wasRecording && wasCountingIn) {
+                document.getElementById('status-text').innerHTML = `⏹ Opname geannuleerd tijdens het aftellen.`;
+            }
+
+            state.isRecording = false;
+            state.isCountingIn = false;
             state.isPlayingBack = false;
             state.playbackIndex = -1;
-            playbackTimeouts.forEach(id => clearTimeout(id));
-            playbackTimeouts = [];
-            document.querySelectorAll('.white-key.active, .black-key.active').forEach(el => el.classList.remove('active'));
-            updateTransportButtons();
+
+            // Zet eventuele klinkende toetsen uit
+            Array.from(pressedMidis).forEach(m => {
+                highlightKey(m, false);
+                stopNoteSound(m);
+            });
+            pressedMidis.clear();
+            keyElements.forEach((_, m) => {
+                highlightKey(m, false);
+                stopNoteSound(m);
+            });
+
+            updateBeatLamps(0);
+
+            const recBtn = document.getElementById('btn-record');
+            recBtn.classList.remove('recording');
+            recBtn.disabled = false;
+            document.getElementById('btn-stop').disabled = true;
+            document.getElementById('btn-play').disabled = false;
+
             renderFullScore();
-            if (!state.isRecording && !state.isMetronomeRunning) {
-                document.getElementById('status-badge').textContent = 'Klaar';
-                document.getElementById('status-badge').className = 'text-xs font-semibold text-slate-400 mr-1';
-            }
         }
 
         function loadDemoMelody() {
-            stopRecordingAndPlayback();
-            // Bekende vrolijke melodie ("Ode an die Freude" / thema in C) met kwart-, halve en achtste noten + rust
+            stopAllTransport();
             state.beatsPerMeasure = 4;
-            updateMeterButtons();
+            document.getElementById('btn-meter-4').classList.add('active');
+            document.getElementById('btn-meter-3').classList.remove('active');
+            document.getElementById('score-title-input').value = 'Ode an die Freude (Beethoven)';
+
+            // 8 maten (32 tellen in 4/4) — direct speelbaar op zowel piano als trompet
             state.recordedEvents = [
-                { type: 'note', midi: 64, beats: 1 },   // E4
-                { type: 'note', midi: 64, beats: 1 },   // E4
-                { type: 'note', midi: 65, beats: 1 },   // F4
-                { type: 'note', midi: 67, beats: 1 },   // G4
-                { type: 'note', midi: 67, beats: 1 },   // G4
-                { type: 'note', midi: 65, beats: 1 },   // F4
-                { type: 'note', midi: 64, beats: 1 },   // E4
-                { type: 'note', midi: 62, beats: 1 },   // D4
-                { type: 'note', midi: 60, beats: 1 },   // C4
-                { type: 'note', midi: 60, beats: 1 },   // C4
-                { type: 'note', midi: 62, beats: 1 },   // D4
-                { type: 'note', midi: 64, beats: 1 },   // E4
-                { type: 'note', midi: 64, beats: 1 },   // E4
+                // Maat 1
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                { type: 'note', midi: 65, beats: 1 }, // F4
+                { type: 'note', midi: 67, beats: 1 }, // G4
+                // Maat 2
+                { type: 'note', midi: 67, beats: 1 }, // G4
+                { type: 'note', midi: 65, beats: 1 }, // F4
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                { type: 'note', midi: 62, beats: 1 }, // D4
+                // Maat 3
+                { type: 'note', midi: 60, beats: 1 }, // C4
+                { type: 'note', midi: 60, beats: 1 }, // C4
+                { type: 'note', midi: 62, beats: 1 }, // D4
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                // Maat 4
+                { type: 'note', midi: 64, beats: 1.5 }, // E4.
                 { type: 'note', midi: 62, beats: 0.5 }, // D4 (achtste)
-                { type: 'note', midi: 62, beats: 0.5 }, // D4 (achtste)
-                { type: 'note', midi: 62, beats: 2 }    // D4 (halve noot)
+                { type: 'note', midi: 62, beats: 2 },   // D4 (half)
+                // Maat 5
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                { type: 'note', midi: 65, beats: 1 }, // F4
+                { type: 'note', midi: 67, beats: 1 }, // G4
+                // Maat 6
+                { type: 'note', midi: 67, beats: 1 }, // G4
+                { type: 'note', midi: 65, beats: 1 }, // F4
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                { type: 'note', midi: 62, beats: 1 }, // D4
+                // Maat 7
+                { type: 'note', midi: 60, beats: 1 }, // C4
+                { type: 'note', midi: 60, beats: 1 }, // C4
+                { type: 'note', midi: 62, beats: 1 }, // D4
+                { type: 'note', midi: 64, beats: 1 }, // E4
+                // Maat 8
+                { type: 'note', midi: 62, beats: 1.5 }, // D4.
+                { type: 'note', midi: 60, beats: 0.5 }, // C4 (achtste)
+                { type: 'note', midi: 60, beats: 2 }    // C4 (half)
             ];
-            state.lastEventEndBeat = 16;
-            updateTransportButtons();
+
+            updateBeatLamps(0);
             renderFullScore();
-            startPlayback();
+            document.getElementById('status-text').innerHTML =
+                `🎵 <strong>Voorbeeldliedje geladen!</strong> Klik op <strong>Afspelen</strong> om te luisteren of op <strong>Exporteer als PDF</strong>.`;
         }
 
         /**
          * ============================================================================
-         * 7. NOOTGEGEVENS & DUBBELE PARTITUUR SVG RENDERER (PIANO & BES-TROMPET)
+         * 8. MEERREGELIGE DUBBELE PARTITUUR RENDERING (SVG)
          * ============================================================================
          */
-        function getNoteInfo(midi) {
-            const noteIndex = midi % 12;
-            const octave = Math.floor(midi / 12) - 1;
-            const isSharp = state.accidentalMode === 'sharp';
-
-            const name = isSharp ? SHARP_NAMES[noteIndex] : FLAT_NAMES[noteIndex];
-            const solfege = isSharp ? SOLFEGE_SHARP[noteIndex] : SOLFEGE_FLAT[noteIndex];
-            const stepInOctave = isSharp ? SHARP_STEP_INDEX[noteIndex] : FLAT_STEP_INDEX[noteIndex];
-            const accidental = isSharp ? SHARP_ACCIDENTAL[noteIndex] : FLAT_ACCIDENTAL[noteIndex];
-
-            // Diatonische stap gerekend vanaf C4 (C4 = 0, E4 = 2, B4 = 6, F5 = 10)
-            const diatonicStepFromC4 = (octave - 4) * 7 + stepInOctave;
-
-            return {
-                midi,
-                octave,
-                name,
-                fullName: `${name}${octave}`,
-                solfege: `${solfege}${octave}`,
-                accidental,
-                diatonicStepFromC4,
-                freq: midiToFreq(midi)
-            };
-        }
-
-        // Tekent één noot of rust op een specifieke notenbalk (yBaseE4 is de onderste lijn E4)
-        function drawMusicalSymbolSVG(x, yBaseE4, event, transposeSemitones, color, isTrumpetStaff) {
+        function drawMusicalSymbolSVG(x, baseY, ev, transposeSemis, color, showTrumpetFingering) {
             const lineSpacing = 11;
-            const stepHeight = lineSpacing / 2;
             let svg = '';
 
-            // 1. RUSTTEKEN
-            if (event.type === 'rest') {
-                const centerY = yBaseE4 - 2 * lineSpacing; // Middelste lijn (B4)
-                if (event.beats >= 4) {
-                    // Hele rust (hangt onder de 4e lijn D5)
-                    const d5Y = yBaseE4 - 3 * lineSpacing;
-                    svg += `<rect x="${x - 7}" y="${d5Y}" width="14" height="5.5" fill="#334155" />`;
-                } else if (event.beats >= 2) {
-                    // Halve rust (ligt op de 3e lijn B4)
-                    svg += `<rect x="${x - 7}" y="${centerY - 5.5}" width="14" height="5.5" fill="#334155" />`;
-                } else if (event.beats >= 1) {
-                    // Kwartrust (klassieke zigzag vorm)
-                    svg += `<path d="M ${x - 3} ${centerY - 13} L ${x + 4} ${centerY - 5} L ${x - 3} ${centerY + 2} L ${x + 4} ${centerY + 10} C ${x} ${centerY + 13}, ${x - 5} ${centerY + 11}, ${x - 3} ${centerY + 15}" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`;
+            // 1. Rustteken
+            if (ev.type === 'rest' || ev.midi === null) {
+                const midY = baseY - 2 * lineSpacing;
+                if (ev.beats >= 4) {
+                    // Hele rust (hangt onder lijn 4)
+                    svg += `<rect x="${x - 6}" y="${baseY - 3 * lineSpacing}" width="12" height="5" fill="${color}" />`;
+                } else if (ev.beats >= 2) {
+                    // Halve rust (ligt op lijn 3)
+                    svg += `<rect x="${x - 6}" y="${baseY - 2 * lineSpacing - 5}" width="12" height="5" fill="${color}" />`;
+                } else if (ev.beats >= 1) {
+                    // Kwartrust
+                    svg += `<text x="${x}" y="${midY + 8}" font-size="26" fill="${color}" text-anchor="middle" font-family="serif">𝄽</text>`;
                 } else {
                     // Achtste rust
-                    svg += `
-                        <circle cx="${x - 2}" cy="${centerY - 4}" r="2.8" fill="#334155" />
-                        <path d="M ${x - 1} ${centerY - 4} Q ${x + 4} ${centerY - 3} ${x + 5} ${centerY - 7} L ${x - 1} ${centerY + 11}" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" />
-                    `;
+                    svg += `<text x="${x}" y="${midY + 6}" font-size="22" fill="${color}" text-anchor="middle" font-family="serif">𝄾</text>`;
                 }
                 return svg;
             }
 
-            // 2. MUZIEKNOOT
-            const targetMidi = event.midi + transposeSemitones;
-            const info = getNoteInfo(targetMidi);
-            const step = info.diatonicStepFromC4;
-            const noteY = yBaseE4 - (step - 2) * stepHeight;
+            // 2. Muzieknoot
+            const transposedMidi = ev.midi + transposeSemis;
+            const info = getNoteInfo(transposedMidi, state.accidentalMode);
+            const noteY = baseY - info.stepsFromE4 * (lineSpacing / 2);
 
-            // Hulplijntjes onder de balk (C4 = stap 0)
-            if (step <= 0) {
-                for (let s = 0; s >= step; s -= 2) {
-                    const ly = yBaseE4 - (s - 2) * stepHeight;
-                    svg += `<line x1="${x - 13}" y1="${ly}" x2="${x + 13}" y2="${ly}" stroke="#475569" stroke-width="1.4" />`;
+            // Hulplijntjes
+            if (info.stepsFromE4 <= -2) {
+                for (let s = -2; s >= info.stepsFromE4; s -= 2) {
+                    const ly = baseY - s * (lineSpacing / 2);
+                    svg += `<line x1="${x - 13}" y1="${ly}" x2="${x + 13}" y2="${ly}" stroke="#334155" stroke-width="1.3" />`;
                 }
-            }
-            // Hulplijntjes boven de balk (A5 = stap 12, C6 = stap 14)
-            if (step >= 12) {
-                for (let s = 12; s <= step; s += 2) {
-                    const ly = yBaseE4 - (s - 2) * stepHeight;
-                    svg += `<line x1="${x - 13}" y1="${ly}" x2="${x + 13}" y2="${ly}" stroke="#475569" stroke-width="1.4" />`;
+            } else if (info.stepsFromE4 >= 10) {
+                for (let s = 10; s <= info.stepsFromE4; s += 2) {
+                    const ly = baseY - s * (lineSpacing / 2);
+                    svg += `<line x1="${x - 13}" y1="${ly}" x2="${x + 13}" y2="${ly}" stroke="#334155" stroke-width="1.3" />`;
                 }
             }
 
-            // Voorteken (♯ of ♭)
+            // Voorteken (# of b)
             if (info.accidental) {
-                svg += `<text x="${x - 16}" y="${noteY + 5}" font-size="18" font-weight="bold" fill="${color}" text-anchor="middle">${info.accidental}</text>`;
+                svg += `<text x="${x - 15}" y="${noteY + 5}" font-size="16" font-weight="800" fill="${color}">${info.accidental}</text>`;
             }
 
-            // Nootkop: open voor hele (4) en halve (2/3) noten, dicht voor kwart (1) en achtste (0.5) noten
-            const isOpenHead = event.beats >= 2;
-            if (isOpenHead) {
-                svg += `<ellipse cx="${x}" cy="${noteY}" rx="6.8" ry="4.8" transform="rotate(-18 ${x} ${noteY})" fill="#fffdf9" stroke="${color}" stroke-width="2.2" />`;
+            const isWhole = ev.beats >= 4;
+            const isHalf = ev.beats >= 2 && ev.beats < 4;
+            const isEighth = ev.beats < 1;
+            const isDotted = ev.beats === 1.5 || ev.beats === 3;
+
+            // Nootkop (open bij hele/halve noot, gevuld bij kwart/achtste)
+            if (isWhole || isHalf) {
+                svg += `<ellipse cx="${x}" cy="${noteY}" rx="6.6" ry="4.6" transform="rotate(-16 ${x} ${noteY})" fill="#fffdf9" stroke="${color}" stroke-width="2.1" />`;
             } else {
-                svg += `<ellipse cx="${x}" cy="${noteY}" rx="6.8" ry="4.8" transform="rotate(-18 ${x} ${noteY})" fill="${color}" />`;
+                svg += `<ellipse cx="${x}" cy="${noteY}" rx="6.6" ry="4.6" transform="rotate(-18 ${x} ${noteY})" fill="${color}" />`;
             }
 
-            // Punt achter de noot bij gepunteerde halve noot (3 tellen in 3/4 of 4/4)
-            if (event.beats === 3) {
-                svg += `<circle cx="${x + 12}" cy="${noteY - 1}" r="2.2" fill="${color}" />`;
+            // Verlengeringspunt
+            if (isDotted) {
+                svg += `<circle cx="${x + 11}" cy="${noteY - 2}" r="2.2" fill="${color}" />`;
             }
 
-            // Stok en eventueel vlaggetje (voor alles behalve hele noot)
-            if (event.beats < 4) {
-                const stemLen = 30;
-                const stemUp = step < 6;
+            // Stok en eventueel achtste-vlaggetje (niet bij hele noot)
+            if (!isWhole) {
+                const stemUp = info.stepsFromE4 < 4;
                 if (stemUp) {
-                    const sx = x + 6;
-                    svg += `<line x1="${sx}" y1="${noteY - 1}" x2="${sx}" y2="${noteY - stemLen}" stroke="${color}" stroke-width="1.8" />`;
-                    if (event.beats === 0.5) {
-                        // Achtste vlaggetje omhoog
-                        svg += `<path d="M ${sx} ${noteY - stemLen} Q ${sx + 9} ${noteY - stemLen + 7} ${sx + 6} ${noteY - stemLen + 16}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" />`;
+                    const sx = x + 5.8;
+                    const syTop = noteY - 29;
+                    svg += `<line x1="${sx}" y1="${noteY}" x2="${sx}" y2="${syTop}" stroke="${color}" stroke-width="1.7" />`;
+                    if (isEighth) {
+                        svg += `<path d="M ${sx} ${syTop} Q ${sx + 9} ${syTop + 7} ${sx + 6} ${syTop + 17}" fill="none" stroke="${color}" stroke-width="2" />`;
                     }
                 } else {
-                    const sx = x - 6;
-                    svg += `<line x1="${sx}" y1="${noteY + 1}" x2="${sx}" y2="${noteY + stemLen}" stroke="${color}" stroke-width="1.8" />`;
-                    if (event.beats === 0.5) {
-                        // Achtste vlaggetje omlaag
-                        svg += `<path d="M ${sx} ${noteY + stemLen} Q ${sx + 9} ${noteY + stemLen - 7} ${sx + 6} ${noteY + stemLen - 16}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" />`;
+                    const sx = x - 5.8;
+                    const syBot = noteY + 29;
+                    svg += `<line x1="${sx}" y1="${noteY}" x2="${sx}" y2="${syBot}" stroke="${color}" stroke-width="1.7" />`;
+                    if (isEighth) {
+                        svg += `<path d="M ${sx} ${syBot} Q ${sx + 9} ${syBot - 7} ${sx + 6} ${syBot - 17}" fill="none" stroke="${color}" stroke-width="2" />`;
                     }
                 }
             }
 
-            // Nootnaam + ventielgreep onder trompetbalk
-            if (isTrumpetStaff && state.showValvesOnScore) {
-                const fingering = TRUMPET_FINGERINGS[targetMidi];
-                const valveStr = fingering ? fingering.label : '';
-                svg += `
-                    <text x="${x}" y="${yBaseE4 + 26}" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">${info.fullName}</text>
-                    <text x="${x}" y="${yBaseE4 + 38}" text-anchor="middle" font-size="9.5" font-family="monospace" font-weight="700" fill="#475569">${valveStr}</text>
-                `;
-            } else if (!isTrumpetStaff) {
-                svg += `
-                    <text x="${x}" y="${yBaseE4 + 24}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4338ca">${info.fullName}</text>
-                `;
+            // Trompet ventielgreep onder de trompetbalk
+            if (showTrumpetFingering && state.showValves) {
+                const fing = getTrumpetFingering(transposedMidi);
+                const shortLabel = fing.label === '0 (open)' ? '0' : fing.label;
+                svg += `<text x="${x}" y="${baseY + 28}" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="sans-serif">${shortLabel}</text>`;
             }
 
             return svg;
@@ -1104,104 +1850,149 @@
 
         function renderFullScore() {
             const svg = document.getElementById('sheet-music-svg');
-            if (!svg) return;
-
             const events = state.recordedEvents;
-            const totalBeats = events.reduce((sum, e) => sum + e.beats, 0);
-            const totalMeasures = Math.max(2, Math.ceil(totalBeats / state.beatsPerMeasure));
+            const totalBeats = events.reduce((s, e) => s + e.beats, 0);
+            const rawMeasureCount = Math.ceil(totalBeats / state.beatsPerMeasure);
+            const totalMeasures = Math.max(4, rawMeasureCount);
 
-            // Statistieken bijwerken
+            const measuresPerSystem = 4; // Maximaal 4 maten per regel voor optimale leesbaarheid
+            const totalSystems = Math.ceil(totalMeasures / measuresPerSystem);
+
             const noteCount = events.filter(e => e.type === 'note').length;
-            document.getElementById('score-stats').textContent = `${Math.ceil(totalBeats / state.beatsPerMeasure)} maten • ${noteCount} noten`;
+            document.getElementById('score-stats').textContent = `${rawMeasureCount} maten • ${noteCount} noten`;
 
-            // Geometrie van het dubbele systeem (Piano boven, Trompet onder)
-            const leftMargin = 20;
-            const headerWidth = 105; // Ruimte voor accolade, G-sleutel en maatsoort
-            const pxPerBeat = 58;
+            // Vaste interne SVG-coördinaten (schaalt vloeiend mee met CSS width: 100%)
+            const leftMargin = 24;
+            const rightMargin = 20;
+            const headerWidth = 96;
+            const pxPerBeat = state.beatsPerMeasure === 4 ? 52 : 68;
             const measureWidth = state.beatsPerMeasure * pxPerBeat;
-            const totalWidth = Math.max(880, leftMargin + headerWidth + totalMeasures * measureWidth + 40);
+            const totalWidth = leftMargin + headerWidth + measuresPerSystem * measureWidth + rightMargin;
 
-            const pianoE4Y = 86;    // Onderste lijn van bovenste balk (Piano)
-            const trumpetE4Y = 222; // Onderste lijn van onderste balk (Bes-Trompet)
+            const systemHeight = 278;
+            const topOffset = 28;
+            const totalHeight = topOffset + totalSystems * systemHeight;
             const lineSpacing = 11;
 
             svg.setAttribute('width', totalWidth);
-            svg.setAttribute('viewBox', `0 0 ${totalWidth} 290`);
+            svg.setAttribute('height', totalHeight);
+            svg.setAttribute('viewBox', `0 0 ${totalWidth} ${totalHeight}`);
 
             let content = '';
 
-            // 1. Verbindingslijn & Accolade aan de linkerkant van beide balken
-            const topLineY = pianoE4Y - 4 * lineSpacing;
-            const bottomLineY = trumpetE4Y;
-            content += `<line x1="${leftMargin}" y1="${topLineY}" x2="${leftMargin}" y2="${bottomLineY}" stroke="#1e293b" stroke-width="2.5" />`;
+            // 1. Teken alle regels (systemen van max 4 maten)
+            for (let sys = 0; sys < totalSystems; sys++) {
+                const sysTopY = topOffset + sys * systemHeight;
+                const pianoE4Y = sysTopY + 56;
+                const trumpetE4Y = sysTopY + 186;
+                const topLineY = pianoE4Y - 4 * lineSpacing;
+                const bottomLineY = trumpetE4Y;
 
-            // Instrument labels linksboven elke balk
-            content += `<text x="${leftMargin + 8}" y="${topLineY - 12}" font-size="11" font-weight="800" fill="#312e81">PIANO (Concert C)</text>`;
-            content += `<text x="${leftMargin + 8}" y="${trumpetE4Y - 4 * lineSpacing - 12}" font-size="11" font-weight="800" fill="#b45309">TROMPET in B♭ (+1 secunde)</text>`;
+                const firstMeasureInSys = sys * measuresPerSystem;
+                const measuresInThisSys = Math.min(measuresPerSystem, totalMeasures - firstMeasureInSys);
+                const sysEndX = leftMargin + headerWidth + measuresInThisSys * measureWidth;
 
-            // 2. Teken de 5 notenbalklijnen voor beide balken
-            for (let i = 0; i < 5; i++) {
-                const py = pianoE4Y - i * lineSpacing;
-                const ty = trumpetE4Y - i * lineSpacing;
-                content += `<line x1="${leftMargin}" y1="${py}" x2="${totalWidth - 20}" y2="${py}" stroke="#94a3b8" stroke-width="1.2" />`;
-                content += `<line x1="${leftMargin}" y1="${ty}" x2="${totalWidth - 20}" y2="${ty}" stroke="#94a3b8" stroke-width="1.2" />`;
+                // Verbindingslijn / accolade links
+                content += `<line x1="${leftMargin}" y1="${topLineY}" x2="${leftMargin}" y2="${bottomLineY}" stroke="#0f172a" stroke-width="3" />`;
+                content += `<path d="M ${leftMargin - 3} ${topLineY} Q ${leftMargin - 10} ${(topLineY + bottomLineY) / 2} ${leftMargin - 3} ${bottomLineY}" fill="none" stroke="#0f172a" stroke-width="2" />`;
+
+                // Balklabels
+                if (sys === 0) {
+                    content += `<text x="${leftMargin + 8}" y="${topLineY - 11}" font-size="11.5" font-weight="800" fill="#312e81" font-family="sans-serif">PIANO (C)</text>`;
+                    content += `<text x="${leftMargin + 8}" y="${trumpetE4Y - 4 * lineSpacing - 11}" font-size="11.5" font-weight="800" fill="#b45309" font-family="sans-serif">TROMPET (B♭)</text>`;
+                } else {
+                    content += `<text x="${leftMargin + 8}" y="${topLineY - 11}" font-size="10.5" font-weight="700" fill="#64748b" font-family="sans-serif">Regel ${sys + 1}</text>`;
+                }
+
+                // 5 notenbalklijnen voor beide balken
+                for (let i = 0; i < 5; i++) {
+                    const py = pianoE4Y - i * lineSpacing;
+                    const ty = trumpetE4Y - i * lineSpacing;
+                    content += `<line x1="${leftMargin}" y1="${py}" x2="${sysEndX}" y2="${py}" stroke="#94a3b8" stroke-width="1.2" />`;
+                    content += `<line x1="${leftMargin}" y1="${ty}" x2="${sysEndX}" y2="${ty}" stroke="#94a3b8" stroke-width="1.2" />`;
+                }
+
+                // G-sleutels op elke regel
+                content += `<text x="${leftMargin + 10}" y="${pianoE4Y + 5}" font-size="64" fill="#0f172a" font-family="serif">𝄞</text>`;
+                content += `<text x="${leftMargin + 10}" y="${trumpetE4Y + 5}" font-size="64" fill="#0f172a" font-family="serif">𝄞</text>`;
+
+                // Maatsoort op het eerste systeem
+                if (sys === 0) {
+                    const meterX = leftMargin + 64;
+                    [pianoE4Y, trumpetE4Y].forEach(baseY => {
+                        content += `<text x="${meterX}" y="${baseY - 2.15 * lineSpacing}" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="sans-serif">${state.beatsPerMeasure}</text>`;
+                        content += `<text x="${meterX}" y="${baseY - 0.25 * lineSpacing}" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle" font-family="sans-serif">4</text>`;
+                    });
+                }
+
+                // Maatstrepen en maatnummers
+                const startNotesX = leftMargin + headerWidth;
+                for (let m = 0; m <= measuresInThisSys; m++) {
+                    const barX = startNotesX + m * measureWidth;
+                    const globalMeasureNum = firstMeasureInSys + m + 1;
+                    const isFinalBar = (firstMeasureInSys + m === rawMeasureCount) && rawMeasureCount > 0;
+
+                    if (m > 0) {
+                        content += `<line x1="${barX}" y1="${topLineY}" x2="${barX}" y2="${pianoE4Y}" stroke="#475569" stroke-width="${isFinalBar ? 2.8 : 1.5}" />`;
+                        content += `<line x1="${barX}" y1="${trumpetE4Y - 4 * lineSpacing}" x2="${barX}" y2="${trumpetE4Y}" stroke="#475569" stroke-width="${isFinalBar ? 2.8 : 1.5}" />`;
+                        if (isFinalBar) {
+                            content += `<line x1="${barX - 4.5}" y1="${topLineY}" x2="${barX - 4.5}" y2="${pianoE4Y}" stroke="#475569" stroke-width="1.3" />`;
+                            content += `<line x1="${barX - 4.5}" y1="${trumpetE4Y - 4 * lineSpacing}" x2="${barX - 4.5}" y2="${trumpetE4Y}" stroke="#475569" stroke-width="1.3" />`;
+                        }
+                    }
+
+                    if (m < measuresInThisSys) {
+                        content += `<text x="${barX + 6}" y="${topLineY - 11}" font-size="10" font-weight="700" fill="#94a3b8" font-family="sans-serif">M.${globalMeasureNum}</text>`;
+                    }
+                }
             }
 
-            // 3. G-sleutels (Vioolsleutels) & Maatsoortcijfers op beide balken
-            content += `<text x="${leftMargin + 10}" y="${pianoE4Y + 5}" font-size="68" fill="#1e293b" font-family="serif">𝄞</text>`;
-            content += `<text x="${leftMargin + 10}" y="${trumpetE4Y + 5}" font-size="68" fill="#1e293b" font-family="serif">𝄞</text>`;
-
-            // Maatsoort (bijv. 4/4 of 3/4)
-            const meterX = leftMargin + 64;
-            [pianoE4Y, trumpetE4Y].forEach(baseY => {
-                content += `<text x="${meterX}" y="${baseY - 2.2 * lineSpacing}" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">${state.beatsPerMeasure}</text>`;
-                content += `<text x="${meterX}" y="${baseY - 0.3 * lineSpacing}" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">4</text>`;
-            });
-
-            // 4. Teken maatstrepen en maatnummers
-            const startNotesX = leftMargin + headerWidth;
-            for (let m = 0; m <= totalMeasures; m++) {
-                const barX = startNotesX + m * measureWidth;
-                if (m > 0) {
-                    content += `<line x1="${barX}" y1="${topLineY}" x2="${barX}" y2="${pianoE4Y}" stroke="#475569" stroke-width="1.6" />`;
-                    content += `<line x1="${barX}" y1="${trumpetE4Y - 4 * lineSpacing}" x2="${barX}" y2="${trumpetE4Y}" stroke="#475569" stroke-width="1.6" />`;
-                }
-                if (m < totalMeasures) {
-                    content += `<text x="${barX + 6}" y="${topLineY - 12}" font-size="10" font-weight="600" fill="#94a3b8">M.${m + 1}</text>`;
-                }
-            }
-
-            // 5. Lege staat melding als er nog niets is opgenomen
+            // 2. Melding bij lege partituur
             if (events.length === 0) {
+                const startNotesX = leftMargin + headerWidth;
+                const firstPianoE4Y = topOffset + 56;
+                const firstTrumpetE4Y = topOffset + 186;
                 content += `
-                    <text x="${startNotesX + 220}" y="${pianoE4Y - 18}" text-anchor="middle" font-size="13" font-weight="500" fill="#64748b">
-                        Klik op "Opnemen / Inspelen" of "Laat voorbeeld horen" om muziek uit te schrijven...
+                    <text x="${startNotesX + 380}" y="${firstPianoE4Y - 18}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#64748b" font-family="sans-serif">
+                        Klik op "Opnemen (1 maat aftellen)" of "Voorbeeldliedje" om noten uit te schrijven...
                     </text>
-                    <text x="${startNotesX + 220}" y="${trumpetE4Y - 18}" text-anchor="middle" font-size="13" font-weight="500" fill="#92400e">
-                        De trompetpartij verschijnt hier automatisch +2 halve tonen getransponeerd!
+                    <text x="${startNotesX + 380}" y="${firstTrumpetE4Y - 18}" text-anchor="middle" font-size="13" font-weight="600" fill="#92400e" font-family="sans-serif">
+                        De trompetpartij verschijnt hier automatisch +2 halve tonen getransponeerd (4 maten per regel)
                     </text>
                 `;
                 svg.innerHTML = content;
                 return;
             }
 
-            // 6. Teken alle opgenomen noten en rusten op beide balken
+            // 3. Teken alle noten en rusten op de juiste regel
+            const beatsPerSystem = measuresPerSystem * state.beatsPerMeasure;
+            const startNotesX = leftMargin + headerWidth;
             let currentBeatPos = 0;
-            events.forEach((ev, idx) => {
-                const noteX = startNotesX + currentBeatPos * pxPerBeat + 24;
 
-                // Afspeel-cursor highlight als deze noot nu klinkt
+            events.forEach((ev, idx) => {
+                const sysIndex = Math.floor(currentBeatPos / beatsPerSystem);
+                const beatInSystem = currentBeatPos % beatsPerSystem;
+
+                const sysTopY = topOffset + sysIndex * systemHeight;
+                const pianoE4Y = sysTopY + 56;
+                const trumpetE4Y = sysTopY + 186;
+                const topLineY = pianoE4Y - 4 * lineSpacing;
+                const bottomLineY = trumpetE4Y;
+
+                const noteX = startNotesX + beatInSystem * pxPerBeat + 22;
+
+                // Rode/gouden afspeelcursor tijdens afspelen
                 if (state.isPlayingBack && state.playbackIndex === idx) {
                     content += `
-                        <rect x="${noteX - 18}" y="${topLineY - 10}" width="36" height="${bottomLineY - topLineY + 52}" rx="8" fill="#fef3c7" opacity="0.75" />
-                        <line id="playback-cursor" x1="${noteX}" y1="${topLineY - 10}" x2="${noteX}" y2="${bottomLineY + 42}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
+                        <rect x="${noteX - 16}" y="${topLineY - 8}" width="32" height="${bottomLineY - topLineY + 46}" rx="6" fill="#fef3c7" opacity="0.85" />
+                        <line id="playback-cursor" x1="${noteX}" y1="${topLineY - 8}" x2="${noteX}" y2="${bottomLineY + 38}" stroke="#dc2626" stroke-width="2.2" />
                     `;
                 }
 
-                // Bovenste balk: Piano (0 halve tonen transpositie)
+                // Piano (C)
                 content += drawMusicalSymbolSVG(noteX, pianoE4Y, ev, 0, '#312e81', false);
 
-                // Onderste balk: Bes-Trompet (+2 halve tonen transpositie)
+                // Trompet (Bb)
                 content += drawMusicalSymbolSVG(noteX, trumpetE4Y, ev, 2, '#b45309', true);
 
                 currentBeatPos += ev.beats;
@@ -1212,291 +2003,380 @@
 
         /**
          * ============================================================================
-         * 8. LIVE DISPLAYS & KLAVIER OPBOUW
+         * 9. INGEBOUWDE PURE JAVASCRIPT A4 PDF-GENERATOR (PDF 1.4 MET JPEG-STREAMS)
+         *    100% offline & sandbox-proof zonder externe bibliotheken
          * ============================================================================
          */
-        function updateLiveDisplays(midi) {
-            const concert = getNoteInfo(midi);
-            const trumpetMidi = midi + 2;
-            const trumpet = getNoteInfo(trumpetMidi);
-
-            document.getElementById('live-freq-display').textContent = `${concert.freq.toFixed(2)} Hz`;
-            document.getElementById('live-concert-note').textContent = concert.fullName;
-            document.getElementById('live-concert-solfege').textContent = concert.solfege;
-            document.getElementById('live-trumpet-note').textContent = trumpet.fullName;
-
-            const fingering = TRUMPET_FINGERINGS[trumpetMidi] || { label: 'N.v.t.', valves: [] };
-            document.getElementById('live-fingering-text').textContent =
-                fingering.valves.length === 0 ? '0 (Open - geen ventielen)' : `Ventielen: ${fingering.label}`;
-
-            [1, 2, 3].forEach(v => {
-                const el = document.getElementById(`valve-${v}`);
-                el.classList.toggle('valve-pressed', fingering.valves.includes(v));
-            });
+        function base64ToUint8Array(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes;
         }
 
-        function buildPianoKeyboard() {
-            const container = document.getElementById('piano-keyboard');
-            container.innerHTML = '';
+        function createMultiPageA4PDF(jpegPages) {
+            // A4 formaat in PDF-punten (72 DPI): 595.28 x 841.89 pt
+            const pageW = 595.28;
+            const pageH = 841.89;
+            const encoder = new TextEncoder();
+            const chunks = [];
+            let byteOffset = 0;
+            const xrefOffsets = [0]; // Object 0 is altijd vrij
 
-            const midiToKeyChar = {};
-            Object.entries(KEYBOARD_MAP).forEach(([key, midiVal]) => {
-                midiToKeyChar[midiVal] = key.toUpperCase();
-            });
-
-            const whiteKeysList = [];
-            for (let midi = START_MIDI; midi <= END_MIDI; midi++) {
-                if (![1, 3, 6, 8, 10].includes(midi % 12)) {
-                    whiteKeysList.push(midi);
-                }
+            function writeStr(str) {
+                const bytes = encoder.encode(str);
+                chunks.push(bytes);
+                byteOffset += bytes.length;
             }
 
-            const totalWhiteKeys = whiteKeysList.length;
-
-            whiteKeysList.forEach(midi => {
-                const noteInfo = getNoteInfo(midi);
-                const keyChar = midiToKeyChar[midi] || '';
-
-                const keyEl = document.createElement('div');
-                keyEl.className = 'white-key';
-                keyEl.dataset.midi = midi;
-                keyEl.setAttribute('role', 'button');
-                keyEl.setAttribute('aria-label', `Noot ${noteInfo.fullName}`);
-
-                keyEl.innerHTML = `
-                    <span class="key-hint text-[10px] font-mono font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded mb-1.5 ${state.showKeyHints ? '' : 'hidden'}">${keyChar}</span>
-                    <span class="text-xs font-bold text-slate-700">${noteInfo.fullName}</span>
-                `;
-
-                attachKeyEvents(keyEl, midi);
-                container.appendChild(keyEl);
-            });
-
-            let whiteKeyCounter = 0;
-            for (let midi = START_MIDI; midi <= END_MIDI; midi++) {
-                const isBlack = [1, 3, 6, 8, 10].includes(midi % 12);
-                if (!isBlack) {
-                    whiteKeyCounter++;
-                } else {
-                    const noteInfo = getNoteInfo(midi);
-                    const keyChar = midiToKeyChar[midi] || '';
-
-                    const blackEl = document.createElement('div');
-                    blackEl.className = 'black-key';
-                    blackEl.dataset.midi = midi;
-                    blackEl.setAttribute('role', 'button');
-                    blackEl.setAttribute('aria-label', `Noot ${noteInfo.fullName}`);
-
-                    const leftPercent = (whiteKeyCounter / totalWhiteKeys) * 100;
-                    blackEl.style.left = `calc(${leftPercent}% - 15px)`;
-
-                    blackEl.innerHTML = `
-                        <span class="key-hint text-[9px] font-mono font-bold text-amber-400 mb-1 ${state.showKeyHints ? '' : 'hidden'}">${keyChar}</span>
-                        <span class="text-[10px] font-semibold text-slate-200 leading-tight text-center">${noteInfo.name}</span>
-                    `;
-
-                    attachKeyEvents(blackEl, midi);
-                    container.appendChild(blackEl);
-                }
+            function writeBytes(bytes) {
+                chunks.push(bytes);
+                byteOffset += bytes.length;
             }
+
+            function startObj(objId) {
+                xrefOffsets[objId] = byteOffset;
+                writeStr(`${objId} 0 obj\n`);
+            }
+
+            function endObj() {
+                writeStr(`endobj\n`);
+            }
+
+            // PDF Header
+            writeStr(`%PDF-1.4\n`);
+
+            const numPages = jpegPages.length;
+            // Object 1: Catalog, Object 2: Pages
+            // Per pagina i (0..numPages-1):
+            //   PageObj     = 3 + i * 3
+            //   ContentsObj = 4 + i * 3
+            //   ImageObj    = 5 + i * 3
+
+            startObj(1);
+            writeStr(`<< /Type /Catalog /Pages 2 0 R >>\n`);
+            endObj();
+
+            const kidsRefs = [];
+            for (let i = 0; i < numPages; i++) {
+                kidsRefs.push(`${3 + i * 3} 0 R`);
+            }
+
+            startObj(2);
+            writeStr(`<< /Type /Pages /Kids [ ${kidsRefs.join(' ')} ] /Count ${numPages} >>\n`);
+            endObj();
+
+            for (let i = 0; i < numPages; i++) {
+                const pageObjId = 3 + i * 3;
+                const contentObjId = 4 + i * 3;
+                const imgObjId = 5 + i * 3;
+                const pg = jpegPages[i];
+
+                // Bereken plaatsing met 36pt (0.5 inch) marge op A4
+                const margin = 36;
+                const availW = pageW - margin * 2;
+                const availH = pageH - margin * 2;
+                const ratio = Math.min(availW / pg.width, availH / pg.height);
+                const drawW = pg.width * ratio;
+                const drawH = pg.height * ratio;
+                const drawX = (pageW - drawW) / 2;
+                const drawY = pageH - margin - drawH; // PDF y=0 is linksonder
+
+                // Page object
+                startObj(pageObjId);
+                writeStr(
+                    `<< /Type /Page /Parent 2 0 R /MediaBox [ 0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)} ] ` +
+                    `/Resources << /XObject << /Im${i} ${imgObjId} 0 R >> >> /Contents ${contentObjId} 0 R >>\n`
+                );
+                endObj();
+
+                // Content stream object
+                const contentStream = `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${drawX.toFixed(2)} ${drawY.toFixed(2)} cm\n/Im${i} Do\nQ\n`;
+                startObj(contentObjId);
+                writeStr(`<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\n`);
+                endObj();
+
+                // JPEG Image XObject
+                const imgBytes = base64ToUint8Array(pg.jpegBase64);
+                startObj(imgObjId);
+                writeStr(
+                    `<< /Type /XObject /Subtype /Image /Width ${pg.width} /Height ${pg.height} ` +
+                    `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`
+                );
+                writeBytes(imgBytes);
+                writeStr(`\nendstream\n`);
+                endObj();
+            }
+
+            // Cross-reference table (xref)
+            const xrefStart = byteOffset;
+            const totalObjs = 3 + numPages * 3;
+            writeStr(`xref\n0 ${totalObjs}\n`);
+            writeStr(`0000000000 65535 f \n`);
+            for (let id = 1; id < totalObjs; id++) {
+                const offStr = String(xrefOffsets[id]).padStart(10, '0');
+                writeStr(`${offStr} 00000 n \n`);
+            }
+
+            writeStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+            return new Blob(chunks, { type: 'application/pdf' });
         }
 
-        function attachKeyEvents(element, midi) {
-            element.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                triggerNoteOn(midi);
-            });
-            element.addEventListener('mouseup', () => triggerNoteOff(midi));
-            element.addEventListener('mouseleave', () => {
-                if (state.pressedKeys.has(midi)) triggerNoteOff(midi);
-            });
+        async function exportScoreToPDF() {
+            const feedbackEl = document.getElementById('pdf-feedback');
+            const btn = document.getElementById('btn-export-pdf');
 
-            element.addEventListener('touchstart', (e) => {
-                e.preventDefault();
-                triggerNoteOn(midi);
-            }, { passive: false });
-            element.addEventListener('touchend', (e) => {
-                e.preventDefault();
-                triggerNoteOff(midi);
-            });
-            element.addEventListener('touchcancel', () => triggerNoteOff(midi));
-        }
+            if (state.isPlayingBack) {
+                stopAllTransport();
+            }
 
-        function triggerNoteOn(midi) {
-            if (state.pressedKeys.has(midi)) return;
-            state.pressedKeys.add(midi);
+            btn.disabled = true;
+            feedbackEl.textContent = '⏳ PDF wordt gedownload...';
 
-            const keyEl = document.querySelector(`[data-midi="${midi}"]`);
-            if (keyEl) keyEl.classList.add('active');
+            try {
+                const titleInput = document.getElementById('score-title-input');
+                const pieceTitle = (titleInput.value || '').trim() || 'Mijn Melodie';
+                const safeFilename = pieceTitle
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\-]+/g, '-')
+                    .replace(/^-+|-+$/g, '') || 'partituur-piano-trompet';
 
-            playNoteAudio(midi);
-            updateLiveDisplays(midi);
-            handleRecordNoteStart(midi);
-        }
+                const svgEl = document.getElementById('sheet-music-svg');
+                const svgW = parseFloat(svgEl.getAttribute('width')) || 980;
+                const svgH = parseFloat(svgEl.getAttribute('height')) || 310;
 
-        function triggerNoteOff(midi) {
-            if (!state.pressedKeys.has(midi)) return;
-            state.pressedKeys.delete(midi);
+                const serializer = new XMLSerializer();
+                let svgStr = serializer.serializeToString(svgEl);
+                if (!svgStr.includes('xmlns="http://www.w3.org/2000/svg"')) {
+                    svgStr = svgStr.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+                }
 
-            const keyEl = document.querySelector(`[data-midi="${midi}"]`);
-            if (keyEl) keyEl.classList.remove('active');
+                // Gebruik data-URI voor betrouwbare Image-rendering in elke browseromgeving
+                const svgBase64 = btoa(unescape(encodeURIComponent(svgStr)));
+                const img = new Image();
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                    img.src = `data:image/svg+xml;base64,${svgBase64}`;
+                });
 
-            stopNoteAudio(midi);
-            handleRecordNoteEnd(midi);
+                const systemHeight = 278;
+                const topOffset = 28;
+                const totalSystems = Math.max(1, Math.round((svgH - topOffset) / systemHeight));
+                const systemsPerPage = 3; // 3 dubbele systemen (12 maten) per A4-pagina
+                const totalPages = Math.ceil(totalSystems / systemsPerPage);
+
+                const scale = 2.0;
+                const totalBeats = state.recordedEvents.reduce((s, e) => s + e.beats, 0);
+                const measureCount = Math.ceil(totalBeats / state.beatsPerMeasure);
+                const dateStr = new Date().toLocaleDateString('nl-NL');
+
+                const jpegPages = [];
+
+                for (let p = 0; p < totalPages; p++) {
+                    const startSys = p * systemsPerPage;
+                    const endSys = Math.min(totalSystems, startSys + systemsPerPage);
+
+                    const sliceY = p === 0 ? 0 : (topOffset + startSys * systemHeight - 10);
+                    const sliceH = (topOffset + endSys * systemHeight) - sliceY;
+
+                    const headerPad = p === 0 ? 120 : 65;
+                    const footerPad = 55;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(svgW * scale);
+                    canvas.height = Math.round((sliceH + headerPad + footerPad) * scale);
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.scale(scale, scale);
+
+                    // Helder witte A4-achtergrond
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, svgW, sliceH + headerPad + footerPad);
+
+                    // Koptekst op pagina
+                    ctx.fillStyle = '#0f172a';
+                    if (p === 0) {
+                        ctx.font = 'bold 28px sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(pieceTitle, svgW / 2, 46);
+
+                        ctx.font = '600 14px sans-serif';
+                        ctx.fillStyle = '#475569';
+                        const meta = `Tempo: ${state.bpm} BPM  •  Maatsoort: ${state.beatsPerMeasure}/4  •  Voortekens: ${state.accidentalMode === 'sharp' ? 'Kruisen (♯)' : 'Mollen (♭)'}  •  ${measureCount} maten`;
+                        ctx.fillText(meta, svgW / 2, 74);
+
+                        ctx.strokeStyle = '#cbd5e1';
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(24, 92);
+                        ctx.lineTo(svgW - 20, 92);
+                        ctx.stroke();
+                    } else {
+                        ctx.font = 'bold 18px sans-serif';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(`${pieceTitle} (vervolg)`, 24, 38);
+                    }
+
+                    // Teken de partituur-regels voor deze pagina
+                    ctx.drawImage(
+                        img,
+                        0, sliceY, svgW, sliceH,
+                        0, headerPad, svgW, sliceH
+                    );
+
+                    // Voettekst
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '12px sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(`Piano & Bes-Trompet Studio • ${dateStr}`, 24, sliceH + headerPad + 32);
+                    ctx.textAlign = 'right';
+                    ctx.fillText(`Pagina ${p + 1} van ${totalPages}`, svgW - 20, sliceH + headerPad + 32);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+                    const base64Data = dataUrl.split(',')[1];
+                    jpegPages.push({
+                        width: canvas.width,
+                        height: canvas.height,
+                        jpegBase64: base64Data
+                    });
+                }
+
+                const pdfBlob = createMultiPageA4PDF(jpegPages);
+                const downloadUrl = URL.createObjectURL(pdfBlob);
+
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = `${safeFilename}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                setTimeout(() => URL.revokeObjectURL(downloadUrl), 4000);
+                feedbackEl.textContent = `✅ "${safeFilename}.pdf" gedownload!`;
+                setTimeout(() => { feedbackEl.textContent = ''; }, 5000);
+            } catch (err) {
+                console.error('PDF export fout:', err);
+                feedbackEl.textContent = '⚠️ Kon PDF niet maken.';
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         /**
          * ============================================================================
-         * 9. UI KNOPPEN & TOETSENBORD EVENTS
+         * 10. EVENT LISTENERS & INITIALISATIE
          * ============================================================================
          */
-        function updateTransportButtons() {
-            const hasEvents = state.recordedEvents.length > 0;
-            const isBusy = state.isRecording || state.isPlayingBack;
+        function initApp() {
+            // Klankkeuze
+            document.getElementById('btn-sound-piano').addEventListener('click', () => {
+                state.soundType = 'piano';
+                document.getElementById('btn-sound-piano').classList.add('active');
+                document.getElementById('btn-sound-trumpet').classList.remove('active');
+            });
 
-            document.getElementById('btn-record').disabled = state.isRecording;
-            document.getElementById('btn-stop').disabled = !isBusy && !state.isMetronomeRunning;
-            document.getElementById('btn-play').disabled = !hasEvents || state.isRecording;
-            document.getElementById('btn-undo').disabled = !hasEvents || isBusy;
-            document.getElementById('btn-clear').disabled = !hasEvents || isBusy;
-        }
+            document.getElementById('btn-sound-trumpet').addEventListener('click', () => {
+                state.soundType = 'trumpet';
+                document.getElementById('btn-sound-trumpet').classList.add('active');
+                document.getElementById('btn-sound-piano').classList.remove('active');
+            });
 
-        function updateMeterButtons() {
-            const m4 = document.getElementById('btn-meter-4');
-            const m3 = document.getElementById('btn-meter-3');
-            if (state.beatsPerMeasure === 4) {
-                m4.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950';
-                m3.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
-            } else {
-                m3.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-slate-950';
-                m4.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-800 text-slate-300 hover:text-white';
-            }
-            clearBeatDots();
-            renderFullScore();
-        }
-
-        // Klankkeuze Piano / Trompet
-        document.getElementById('btn-sound-piano').addEventListener('click', () => {
-            state.soundMode = 'piano';
-            document.getElementById('btn-sound-piano').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm transition-all flex items-center gap-1.5';
-            document.getElementById('btn-sound-trumpet').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
-        });
-
-        document.getElementById('btn-sound-trumpet').addEventListener('click', () => {
-            state.soundMode = 'trumpet';
-            document.getElementById('btn-sound-trumpet').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 shadow-sm transition-all flex items-center gap-1.5';
-            document.getElementById('btn-sound-piano').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
-        });
-
-        // Kruisen / Mollen
-        document.getElementById('btn-acc-sharp').addEventListener('click', () => {
-            state.accidentalMode = 'sharp';
-            document.getElementById('btn-acc-sharp').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-700 text-amber-400 shadow-sm transition-all';
-            document.getElementById('btn-acc-flat').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all';
-            buildPianoKeyboard();
-            renderFullScore();
-        });
-
-        document.getElementById('btn-acc-flat').addEventListener('click', () => {
-            state.accidentalMode = 'flat';
-            document.getElementById('btn-acc-flat').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-700 text-amber-400 shadow-sm transition-all';
-            document.getElementById('btn-acc-sharp').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all';
-            buildPianoKeyboard();
-            renderFullScore();
-        });
-
-        // Toetslabels aan/uit
-        document.getElementById('btn-toggle-hints').addEventListener('click', () => {
-            state.showKeyHints = !state.showKeyHints;
-            document.getElementById('btn-toggle-hints').textContent = `⌨️ Toetsen: ${state.showKeyHints ? 'AAN' : 'UIT'}`;
-            document.querySelectorAll('.key-hint').forEach(el => el.classList.toggle('hidden', !state.showKeyHints));
-        });
-
-        // Ventielgrepen op partituur aan/uit
-        document.getElementById('chk-show-valves').addEventListener('change', (e) => {
-            state.showValvesOnScore = e.target.checked;
-            renderFullScore();
-        });
-
-        // BPM regelaars
-        const bpmSlider = document.getElementById('bpm-slider');
-        const bpmValue = document.getElementById('bpm-value');
-        function setBpm(newBpm) {
-            state.bpm = Math.min(160, Math.max(60, newBpm));
-            bpmSlider.value = state.bpm;
-            bpmValue.textContent = state.bpm;
-        }
-        bpmSlider.addEventListener('input', (e) => setBpm(parseInt(e.target.value, 10)));
-        document.getElementById('btn-bpm-down').addEventListener('click', () => setBpm(state.bpm - 4));
-        document.getElementById('btn-bpm-up').addEventListener('click', () => setBpm(state.bpm + 4));
-
-        // Maatsoort 4/4 en 3/4
-        document.getElementById('btn-meter-4').addEventListener('click', () => {
-            state.beatsPerMeasure = 4;
-            updateMeterButtons();
-        });
-        document.getElementById('btn-meter-3').addEventListener('click', () => {
-            state.beatsPerMeasure = 3;
-            updateMeterButtons();
-        });
-
-        // Metronoom los aan/uit
-        document.getElementById('btn-metronome-toggle').addEventListener('click', () => {
-            if (state.isMetronomeRunning) {
-                stopMetronome();
-            } else {
-                startMetronome(false);
-            }
-            updateTransportButtons();
-        });
-
-        // Transportknoppen
-        document.getElementById('btn-record').addEventListener('click', startRecording);
-        document.getElementById('btn-stop').addEventListener('click', stopRecordingAndPlayback);
-        document.getElementById('btn-play').addEventListener('click', startPlayback);
-        document.getElementById('btn-demo').addEventListener('click', loadDemoMelody);
-
-        document.getElementById('btn-undo').addEventListener('click', () => {
-            if (state.recordedEvents.length > 0) {
-                const removed = state.recordedEvents.pop();
-                state.lastEventEndBeat = Math.max(0, state.lastEventEndBeat - removed.beats);
-                updateTransportButtons();
+            // Voortekens (# / b)
+            document.getElementById('btn-acc-sharp').addEventListener('click', () => {
+                state.accidentalMode = 'sharp';
+                document.getElementById('btn-acc-sharp').classList.add('active-indigo');
+                document.getElementById('btn-acc-flat').classList.remove('active-indigo');
+                buildKeyboard();
                 renderFullScore();
-            }
-        });
+            });
 
-        document.getElementById('btn-clear').addEventListener('click', () => {
-            state.recordedEvents = [];
-            state.lastEventEndBeat = 0;
-            updateTransportButtons();
+            document.getElementById('btn-acc-flat').addEventListener('click', () => {
+                state.accidentalMode = 'flat';
+                document.getElementById('btn-acc-flat').classList.add('active-indigo');
+                document.getElementById('btn-acc-sharp').classList.remove('active-indigo');
+                buildKeyboard();
+                renderFullScore();
+            });
+
+            // Tempo slider
+            const tempoSlider = document.getElementById('tempo-slider');
+            tempoSlider.addEventListener('input', (e) => {
+                state.bpm = parseInt(e.target.value, 10);
+                document.getElementById('bpm-display').textContent = `${state.bpm} BPM`;
+            });
+
+            // Maatsoort 4/4 of 3/4
+            document.getElementById('btn-meter-4').addEventListener('click', () => {
+                state.beatsPerMeasure = 4;
+                document.getElementById('btn-meter-4').classList.add('active');
+                document.getElementById('btn-meter-3').classList.remove('active');
+                updateBeatLamps(0);
+                renderFullScore();
+            });
+
+            document.getElementById('btn-meter-3').addEventListener('click', () => {
+                state.beatsPerMeasure = 3;
+                document.getElementById('btn-meter-3').classList.add('active');
+                document.getElementById('btn-meter-4').classList.remove('active');
+                updateBeatLamps(0);
+                renderFullScore();
+            });
+
+            // Transport & Partituur knoppen
+            document.getElementById('btn-record').addEventListener('click', startRecording);
+            document.getElementById('btn-stop').addEventListener('click', stopAllTransport);
+            document.getElementById('btn-play').addEventListener('click', startPlayback);
+            document.getElementById('btn-demo').addEventListener('click', loadDemoMelody);
+            document.getElementById('btn-clear').addEventListener('click', () => {
+                stopAllTransport();
+                state.recordedEvents = [];
+                renderFullScore();
+                document.getElementById('status-text').innerHTML = `🗑 Partituur gewist. Klaar voor een nieuwe opname!`;
+            });
+
+            document.getElementById('chk-show-valves').addEventListener('change', (e) => {
+                state.showValves = e.target.checked;
+                renderFullScore();
+            });
+
+            document.getElementById('btn-export-pdf').addEventListener('click', exportScoreToPDF);
+
+            // Computertoetsenbord ondersteuning
+            window.addEventListener('keydown', (e) => {
+                if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+                if (e.repeat) return;
+                const key = e.key.toLowerCase();
+                if (KEYBOARD_MAP[key] !== undefined) {
+                    e.preventDefault();
+                    triggerNoteOn(KEYBOARD_MAP[key]);
+                }
+            });
+
+            window.addEventListener('keyup', (e) => {
+                const key = e.key.toLowerCase();
+                if (KEYBOARD_MAP[key] !== undefined) {
+                    e.preventDefault();
+                    triggerNoteOff(KEYBOARD_MAP[key]);
+                }
+            });
+
+            // Directe initialisatie van alle visuele onderdelen
+            buildKeyboard();
+            updateLiveMonitor(null);
+            updateBeatLamps(0);
             renderFullScore();
-        });
+        }
 
-        // Computertoetsenbord
-        window.addEventListener('keydown', (e) => {
-            if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-            const key = e.key.toLowerCase();
-            if (KEYBOARD_MAP.hasOwnProperty(key)) {
-                e.preventDefault();
-                triggerNoteOn(KEYBOARD_MAP[key]);
-            }
-        });
-
-        window.addEventListener('keyup', (e) => {
-            const key = e.key.toLowerCase();
-            if (KEYBOARD_MAP.hasOwnProperty(key)) {
-                e.preventDefault();
-                triggerNoteOff(KEYBOARD_MAP[key]);
-            }
-        });
-
-        // Initialisatie
-        window.addEventListener('DOMContentLoaded', () => {
-            buildPianoKeyboard();
-            clearBeatDots();
-            renderFullScore();
-            updateTransportButtons();
-        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>

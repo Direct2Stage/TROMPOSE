@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piano & Bes-Trompet Studio</title>
+    <title>Benzie's TROMPOSE Studio</title>
     <style>
         :root {
             --bg-app: #0f172a;
@@ -743,6 +743,59 @@
             display: block;
             user-select: none;
         }
+
+        /* Footer met bandlinks */
+        .studio-footer {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .footer-heading {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        .band-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .band-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            color: #fcd34d;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            transition: all 0.16s ease;
+        }
+
+        .band-link:hover {
+            background: var(--accent-amber);
+            border-color: #fef3c7;
+            color: #0f172a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+        }
     </style>
 </head>
 <body>
@@ -752,7 +805,7 @@
             <div class="brand">
                 <div class="brand-icon" aria-hidden="true">🎺</div>
                 <div>
-                    <h1>Piano &amp; Bes-Trompet Studio</h1>
+                    <h1>Benzie's TROMPOSE Studio</h1>
                     <p>Speel, neem op met metronoom &amp; exporteer direct naar A4-bladmuziek</p>
                 </div>
             </div>
@@ -901,6 +954,16 @@
                 <svg id="sheet-music-svg" width="980" height="310" viewBox="0 0 980 310"></svg>
             </div>
         </section>
+
+        <!-- 6. STUDIO FOOTER MET BANDLINKS -->
+        <footer class="studio-footer" aria-label="Externe Links">
+            <span class="footer-heading">Benzie's TROMPOSE Studio • Check ook deze bands</span>
+            <nav class="band-links">
+                <a class="band-link" href="https://www.skippabeat.nl" target="_blank" rel="noopener noreferrer">🎺 SKIPPABEAT ↗</a>
+                <a class="band-link" href="https://www.skankinrebels.nl" target="_blank" rel="noopener noreferrer">🎷 SKANKIN'REBELS ↗</a>
+                <a class="band-link" href="https://www.instagram.com/rattata_doemaarexperience/" target="_blank" rel="noopener noreferrer">🎸 RATATTA! ↗</a>
+            </nav>
+        </footer>
     </div>
 
     <script>
@@ -2233,7 +2296,7 @@
                     ctx.fillStyle = '#94a3b8';
                     ctx.font = '12px sans-serif';
                     ctx.textAlign = 'left';
-                    ctx.fillText(`Piano & Bes-Trompet Studio • ${dateStr}`, 24, sliceH + headerPad + 32);
+                    ctx.fillText(`Benzie's TROMPOSE Studio • ${dateStr}`, 24, sliceH + headerPad + 32);
                     ctx.textAlign = 'right';
                     ctx.fillText(`Pagina ${p + 1} van ${totalPages}`, svgW - 20, sliceH + headerPad + 32);
 

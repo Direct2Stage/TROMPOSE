@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TROMPOSE">
+    <meta name="description" content="Benzie's TROMPOSE Studio - Interactieve Piano (C), Bes-Trompet (Bb) en Es-instrument (Eb) studio met metronoom, opname en PDF-export.">
     <title>Benzie's TROMPOSE Studio</title>
+
+    <!-- Inline SVG App Icoon & Apple Touch Icon -->
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b45309'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='url(%23g)'/%3E%3Crect x='96' y='290' width='320' height='118' rx='18' fill='%23ffffff'/%3E%3Cline x1='160' y1='290' x2='160' y2='408' stroke='%230f172a' stroke-width='6'/%3E%3Cline x1='224' y1='290' x2='224' y2='408' stroke='%230f172a' stroke-width='6'/%3E%3Cline x1='288' y1='290' x2='288' y2='408' stroke='%230f172a' stroke-width='6'/%3E%3Cline x1='352' y1='290' x2='352' y2='408' stroke='%230f172a' stroke-width='6'/%3E%3Crect x='142' y='290' width='34' height='70' rx='6' fill='%230f172a'/%3E%3Crect x='206' y='290' width='34' height='70' rx='6' fill='%230f172a'/%3E%3Crect x='334' y='290' width='34' height='70' rx='6' fill='%230f172a'/%3E%3Ctext x='256' y='225' font-size='155' text-anchor='middle' fill='%230f172a'%3E%F0%9F%8E%BA%3C/text%3E%3C/svg%3E">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f59e0b'/%3E%3Crect x='96' y='290' width='320' height='118' rx='18' fill='%23ffffff'/%3E%3Crect x='142' y='290' width='34' height='70' rx='6' fill='%230f172a'/%3E%3Crect x='206' y='290' width='34' height='70' rx='6' fill='%230f172a'/%3E%3Crect x='334' y='290' width='34' height='70' rx='6' fill='%230f172a'/%3E%3Ctext x='256' y='225' font-size='155' text-anchor='middle' fill='%230f172a'%3E%F0%9F%8E%BA%3C/text%3E%3C/svg%3E">
+
     <style>
         :root {
             --bg-app: #0f172a;
@@ -40,6 +50,8 @@
             min-height: 100vh;
             line-height: 1.45;
             padding: 12px;
+            padding-top: max(12px, env(safe-area-inset-top));
+            padding-bottom: max(16px, env(safe-area-inset-bottom));
         }
 
         .container {
@@ -50,7 +62,7 @@
             gap: 14px;
         }
 
-        /* 1. HEADER & TOP CONTROLS */
+        /* 1. HEADER, PWA STATUS & INSTALLATIEKNOP */
         .header-bar {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -64,6 +76,15 @@
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
         }
 
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex: 1;
+            min-width: 260px;
+        }
+
         .brand {
             display: flex;
             align-items: center;
@@ -71,28 +92,89 @@
         }
 
         .brand-icon {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             flex-shrink: 0;
             border-radius: 12px;
             background: linear-gradient(135deg, #f59e0b, #b45309);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px;
+            font-size: 22px;
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
         }
 
+        .title-with-badge {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
         .brand h1 {
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             color: #ffffff;
         }
 
+        .pwa-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            white-space: nowrap;
+        }
+
+        .pwa-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
         .brand p {
             font-size: 0.78rem;
             color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .btn-install-app {
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0f172a;
+            padding: 9px 14px;
+            min-height: 40px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            white-space: nowrap;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+            transition: transform 0.12s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-install-app:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.5);
+        }
+
+        .btn-install-app.installed {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+            box-shadow: none;
         }
 
         .control-groups {
@@ -141,18 +223,25 @@
             box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
             body {
                 padding: 10px;
             }
             .header-bar {
                 padding: 12px;
             }
+            .brand-row {
+                width: 100%;
+                flex-wrap: wrap;
+            }
             .brand h1 {
-                font-size: 1.08rem;
+                font-size: 1.06rem;
             }
             .brand p {
                 font-size: 0.72rem;
+            }
+            .btn-install-app {
+                width: 100%;
             }
             .control-groups {
                 width: 100%;
@@ -165,11 +254,11 @@
             .control-groups .seg-btn {
                 flex: 1;
                 padding: 8px 6px;
-                font-size: 0.76rem;
+                font-size: 0.75rem;
             }
         }
 
-        /* 2. LIVE MONITOR GRID: 3 KOLOMMEN (DESKTOP) / ZIJ-AAN-ZIJ VEEGBAAR (MOBIEL) */
+        /* 2. LIVE MONITOR GRID: 3 KOLOMMEN (DESKTOP) / HORIZONTAAL VEEGBAAR (MOBIEL) */
         .monitor-wrapper {
             position: relative;
         }
@@ -294,7 +383,6 @@
             height: 98px;
         }
 
-        /* Trompet Ventielen Balk */
         .trumpet-valves-bar {
             margin-top: 8px;
             padding-top: 8px;
@@ -946,7 +1034,7 @@
             user-select: none;
         }
 
-        /* 6. VOETTEKST MET TOUCH-VRIENDELIJKE BANDLINKS */
+        /* 6. VOETTEKST MET BANDLINKS */
         .studio-footer {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -1010,18 +1098,162 @@
                 width: 100%;
             }
         }
+
+        /* 7. PWA INSTALLATIE & IOS SAFARI HANDLEIDING MODAL */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.82);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9999;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 20px;
+            color: #f8fafc;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-header h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .install-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .install-step {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 11px 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.86rem;
+        }
+
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .inline-svg-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 3px 6px;
+            vertical-align: middle;
+            margin: 0 2px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn-offline-dl {
+            width: 100%;
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 11px;
+            padding: 11px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-offline-dl:hover {
+            background: #475569;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- 1. HEADER & KLANK/TOONSOORT CONTROLS -->
+        <!-- 1. HEADER, PWA STATUS & INSTALLATIEKNOP -->
         <header class="header-bar">
-            <div class="brand">
-                <div class="brand-icon" aria-hidden="true">🎺</div>
-                <div>
-                    <h1>Benzie's TROMPOSE Studio</h1>
-                    <p>Piano (C) • Bes-Trompet (B♭) • Es-instrument (E♭) &amp; A4 Bladmuziek</p>
+            <div class="brand-row">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">🎺</div>
+                    <div>
+                        <div class="title-with-badge">
+                            <h1>Benzie's TROMPOSE Studio</h1>
+                            <span id="pwa-status-badge" class="pwa-status-badge" title="Werkt volledig zelfstandig zonder internet">
+                                <span class="pwa-status-dot"></span>
+                                <span id="pwa-status-text">Offline klaar</span>
+                            </span>
+                        </div>
+                        <p>Piano (C) • Bes-Trompet (B♭) • Es-instrument (E♭) &amp; A4 Bladmuziek</p>
+                    </div>
                 </div>
+
+                <button type="button" id="btn-install-app" class="btn-install-app">
+                    📲 Installeer als App
+                </button>
             </div>
 
             <div class="control-groups">
@@ -1146,7 +1378,7 @@
                 </div>
 
                 <div class="action-buttons">
-                    <button type="button" id="btn-record" class="btn btn-record">● Opnemen (1 maat aftellen)</button>
+                    <button type="button" id="btn-record" class="btn btn-record">● Start Opname (1 maat aftellen)</button>
                     <button type="button" id="btn-metro-toggle" class="btn btn-metro">⏱ Metronoom Uit</button>
                     <button type="button" id="btn-stop" class="btn btn-stop" disabled>■ Stop</button>
                     <button type="button" id="btn-play" class="btn btn-play">▶ Afspelen</button>
@@ -1172,7 +1404,7 @@
                 <div class="score-actions">
                     <label class="checkbox-label">
                         <input id="chk-show-valves" type="checkbox" checked>
-                        <span>Trompet-ventielen</span>
+                        <span>Toon trompet-ventielen</span>
                     </label>
                     <label class="checkbox-label">
                         <input id="chk-show-eb" type="checkbox" checked>
@@ -1188,7 +1420,7 @@
             </div>
         </section>
 
-        <!-- 6. TOUCH-VRIENDELIJKE VOETTEKST MET BANDLINKS -->
+        <!-- 6. VOETTEKST MET BANDLINKS -->
         <footer class="studio-footer" aria-label="Externe Links">
             <span class="footer-heading">Benzie's TROMPOSE Studio • Check ook deze bands</span>
             <nav class="band-links">
@@ -1199,7 +1431,245 @@
         </footer>
     </div>
 
+    <!-- 7. PWA INSTALLATIE & IOS SAFARI HANDLEIDING MODAL -->
+    <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="install-modal-title">📲 Zet op je beginscherm</h3>
+                <button type="button" id="btn-close-modal" class="modal-close" aria-label="Sluiten">✕</button>
+            </div>
+
+            <p id="install-modal-intro" style="font-size: 0.85rem; color: #cbd5e1;">
+                Installeer <strong>Benzie's TROMPOSE Studio</strong> als losse app op je telefoon, zodat hij schermvullend opent en <strong>100% offline</strong> werkt in de oefenruimte:
+            </p>
+
+            <div id="install-steps-container" class="install-steps"></div>
+
+            <div class="modal-actions">
+                <button type="button" id="btn-download-html" class="btn-offline-dl">
+                    💾 Download als los offline HTML-bestand
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        /**
+         * ============================================================================
+         * 0. PWA CONFIGURATIE: MANIFEST, SERVICE WORKER & INSTALLATIE-ASSISTENT
+         * ============================================================================
+         */
+        let deferredInstallPrompt = null;
+
+        function setupPWA() {
+            const statusBadge = document.getElementById('pwa-status-badge');
+            const statusText = document.getElementById('pwa-status-text');
+            const installBtn = document.getElementById('btn-install-app');
+
+            // Controleer of de app al in standalone / app-modus draait
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                statusText.textContent = 'App modus';
+                installBtn.classList.add('installed');
+                installBtn.innerHTML = '✅ Geïnstalleerd als App';
+            }
+
+            // 1. Dynamisch Web App Manifest genereren en koppelen
+            try {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#f59e0b"/><rect x="96" y="290" width="320" height="118" rx="18" fill="#ffffff"/><rect x="142" y="290" width="34" height="70" rx="6" fill="#0f172a"/><rect x="206" y="290" width="34" height="70" rx="6" fill="#0f172a"/><rect x="334" y="290" width="34" height="70" rx="6" fill="#0f172a"/><text x="256" y="225" font-size="155" text-anchor="middle" fill="#0f172a">🎺</text></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+                const startUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                    ? window.location.href
+                    : './';
+
+                const manifestData = {
+                    name: "Benzie's TROMPOSE Studio",
+                    short_name: "TROMPOSE",
+                    description: "Interactieve Piano (C), Bes-Trompet (Bb) en Es-instrument (Eb) studio met metronoom, opname en PDF-export.",
+                    start_url: startUrl,
+                    display: "standalone",
+                    orientation: "any",
+                    background_color: "#0f172a",
+                    theme_color: "#0f172a",
+                    icons: [
+                        {
+                            src: iconUrl,
+                            sizes: "192x192",
+                            type: "image/svg+xml",
+                            purpose: "any maskable"
+                        },
+                        {
+                            src: iconUrl,
+                            sizes: "512x512",
+                            type: "image/svg+xml",
+                            purpose: "any maskable"
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = manifestUrl;
+                document.head.appendChild(linkEl);
+            } catch (e) {
+                // Veilige fallback als Blob manifest geblokkeerd wordt
+            }
+
+            // 2. Inline Service Worker registreren voor offline caching (op HTTPS / localhost)
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+                try {
+                    const swCode = `
+                        const CACHE_NAME = 'benzies-trompose-v1';
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                            event.waitUntil(
+                                caches.open(CACHE_NAME).then((cache) => cache.addAll([self.location.origin + self.location.pathname]).catch(() => {}))
+                            );
+                        });
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', (event) => {
+                            if (event.request.method !== 'GET') return;
+                            event.respondWith(
+                                caches.match(event.request).then((cached) => {
+                                    const networked = fetch(event.request).then((response) => {
+                                        if (response && response.status === 200) {
+                                            const copy = response.clone();
+                                            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                                        }
+                                        return response;
+                                    }).catch(() => cached);
+                                    return cached || networked;
+                                })
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).then(() => {
+                        if (!isStandalone) {
+                            statusText.textContent = 'Offline klaar';
+                        }
+                    }).catch(() => {
+                        // Sommige browsers staan Blob Service Workers niet toe; app blijft 100% zelfstandig werken
+                    });
+                } catch (err) {
+                    // Negeer veilig
+                }
+            }
+
+            // 3. Luister naar de browser installatie-prompt (Android / Chrome / Edge)
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                installBtn.innerHTML = '📲 Installeer als App';
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                statusText.textContent = 'App modus';
+                installBtn.classList.add('installed');
+                installBtn.innerHTML = '✅ Geïnstalleerd als App';
+                closeInstallModal();
+            });
+        }
+
+        function downloadOfflineHTMLFile() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'benzies-trompose-studio.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+            document.getElementById('status-text').innerHTML =
+                `💾 <strong>Offline bestand gedownload!</strong> Open <em>benzies-trompose-studio.html</em> op je telefoon in Safari of Chrome om hem zonder internet te gebruiken.`;
+            closeInstallModal();
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('install-modal');
+            const stepsContainer = document.getElementById('install-steps-container');
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isFileOrPreview = window.location.protocol === 'file:' || window.location.protocol === 'about:' || window.location.hostname === '';
+
+            const shareIconSvg = `<span class="inline-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span>`;
+            const plusIconSvg = `<span class="inline-svg-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>`;
+            const menuDotsSvg = `<span class="inline-svg-icon" aria-hidden="true" style="color:#fbbf24;font-weight:900;">⋮</span>`;
+
+            if (isIOS) {
+                stepsContainer.innerHTML = `
+                    <div class="install-step">
+                        <span class="step-num">1</span>
+                        <span>Tik onderaan (of bovenaan) in <strong>Safari</strong> op de knop <strong>Deel</strong> ${shareIconSvg}.</span>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-num">2</span>
+                        <span>Scroll naar beneden en kies <strong>Zet op beginscherm</strong> ${plusIconSvg}.</span>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-num">3</span>
+                        <span>Tik rechtsboven op <strong>Voeg toe</strong>. De studio staat nu als app op je beginscherm!</span>
+                    </div>
+                `;
+            } else if (isFileOrPreview) {
+                stepsContainer.innerHTML = `
+                    <div class="install-step">
+                        <span class="step-num">1</span>
+                        <span>Je opent dit bestand nu lokaal of in een voorbeeldvenster.</span>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-num">2</span>
+                        <span>Klik hieronder op <strong>Download als los offline HTML-bestand</strong> om hem direct op je telefoon of tablet op te slaan.</span>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-num">3</span>
+                        <span>Open het opgeslagen bestand in <strong>Chrome</strong> of <strong>Safari</strong>: alle geluiden, notenbalken en PDF-export werken 100% offline!</span>
+                    </div>
+                `;
+            } else {
+                stepsContainer.innerHTML = `
+                    <div class="install-step">
+                        <span class="step-num">1</span>
+                        <span>Tik rechtsboven in je browser op het menu ${menuDotsSvg} (of het deel-icoon ${shareIconSvg}).</span>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-num">2</span>
+                        <span>Kies <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong> ${plusIconSvg}.</span>
+                    </div>
+                    <div class="install-step">
+                        <span class="step-num">3</span>
+                        <span>Bevestig met <strong>Installeren</strong> om de app zonder browserbalk en offline te gebruiken.</span>
+                    </div>
+                `;
+            }
+
+            modal.classList.add('open');
+        }
+
+        function closeInstallModal() {
+            document.getElementById('install-modal').classList.remove('open');
+        }
+
+        async function handleInstallButtonClick() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult && choiceResult.outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                }
+                return;
+            }
+            openInstallModal();
+        }
+
         /**
          * ============================================================================
          * 1. MUZIEKTHEORIE, TRANSPOSITIE (C, Bes, Es) & TROMPET VENTIELGREPEN
@@ -1280,9 +1750,9 @@
         const isMobileInit = window.innerWidth < 700;
 
         const state = {
-            soundType: 'piano',                    // 'piano' | 'trumpet' | 'sax'
-            accidentalMode: 'sharp',               // 'sharp' | 'flat'
-            octaveRange: isMobileInit ? 'low' : 'all', // 'low' (60-71) | 'high' (72-83) | 'all' (60-83)
+            soundType: 'piano',
+            accidentalMode: 'sharp',
+            octaveRange: isMobileInit ? 'low' : 'all',
             bpm: 100,
             beatsPerMeasure: 4,
             isMetronomeOnly: false,
@@ -1700,7 +2170,6 @@
         }
 
         function bindKeyEvents(el, midi) {
-            // Directe touch-events zonder vertraging op mobiel
             el.addEventListener('touchstart', (e) => {
                 e.preventDefault();
                 triggerNoteOn(midi);
@@ -1716,7 +2185,6 @@
                 triggerNoteOff(midi);
             }, { passive: false });
 
-            // Muis-events voor desktop
             el.addEventListener('mousedown', (e) => {
                 if (e.button !== 0) return;
                 e.preventDefault();
@@ -2341,7 +2809,7 @@
                 const firstEbE4Y = topOffset + 306;
                 content += `
                     <text x="${centerX}" y="${firstPianoE4Y - 18}" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b" font-family="sans-serif">
-                        Druk op "Opnemen" of "Laat voorbeeld horen"...
+                        Druk op "Start Opname" of "Laat voorbeeld horen"...
                     </text>
                     <text x="${centerX}" y="${firstTrumpetE4Y - 18}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#92400e" font-family="sans-serif">
                         Bes-Trompet (+2 halve tonen getransponeerd)
@@ -2536,7 +3004,6 @@
                     .replace(/[^a-z0-9\-]+/g, '-')
                     .replace(/^-+|-+$/g, '') || 'benzies-trompose-partituur';
 
-                // Render tijdelijke SVG met exact 4 maten per regel voor een strakke A4-indeling
                 const tempSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
                 renderScoreToSVG(tempSvg, 4);
 
@@ -2683,6 +3150,18 @@
         }
 
         function initApp() {
+            setupPWA();
+
+            // PWA Installatie & Modal knoppen
+            document.getElementById('btn-install-app').addEventListener('click', handleInstallButtonClick);
+            document.getElementById('btn-close-modal').addEventListener('click', closeInstallModal);
+            document.getElementById('btn-download-html').addEventListener('click', downloadOfflineHTMLFile);
+            document.getElementById('install-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'install-modal') {
+                    closeInstallModal();
+                }
+            });
+
             // Klankkeuze
             const soundIds = ['btn-sound-piano', 'btn-sound-trumpet', 'btn-sound-sax'];
             document.getElementById('btn-sound-piano').addEventListener('click', () => {
@@ -2798,6 +3277,9 @@
 
             // Computertoetsenbord ondersteuning
             window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeInstallModal();
+                }
                 if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
                 if (e.repeat) return;
                 const key = e.key.toLowerCase();
